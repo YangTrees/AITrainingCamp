@@ -1,0 +1,16 @@
+/* Course artwork is a labelled teaching illustration, never a generated student result. */
+.journey-main > :not(.journey-art){position:relative;z-index:1}
+.journey-art{position:absolute;inset:0 0 0 auto;width:49%;height:100%;object-fit:cover;opacity:.28;mask-image:linear-gradient(to right,transparent 0%,#000 58%);pointer-events:none}
+.lesson-art{height:188px}
+.lesson-art.art-mascot,.lesson-art.art-story{background:#f4f8f4}
+.lesson-art.art-mascot img,.lesson-art.art-story img{object-fit:contain}
+.lesson-illustration{margin:22px 0 0;position:relative;overflow:hidden;border-radius:15px;background:#e9effb}
+.lesson-illustration img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:370px;object-fit:cover}
+.lesson-illustration.square-art img{object-fit:contain;background:#f4f8f4}
+.lesson-illustration figcaption{position:absolute;left:14px;bottom:14px;background:#fffef4f2;color:#3c4d66;padding:6px 10px;border-radius:8px;font-size:.8rem;font-weight:600;box-shadow:0 2px 12px #1d2c3b1a}
+.lesson-heading-image{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:14px;margin-top:18px;background:#e9effb}
+.lesson-heading-image.square-art{object-fit:contain;background:#f4f8f4}
+.cover-example{aspect-ratio:auto;padding:20px 24px;gap:5px}
+.cover-example h2{font-size:1.28rem}
+@media(max-width:720px){.lesson-art{height:162px}.journey-art{width:44%;opacity:.16}.lesson-illustration img{max-height:270px}.lesson-heading-image{max-height:150px}}
+@media(max-width:440px){.lesson-card{display:flex;flex-direction:column}.lesson-art{height:195px;min-height:0}.lesson-art .label{max-width:84%}.lesson-art .number{font-size:1rem}.lesson-illustration img{max-height:240px}.lesson-heading-image{max-height:135px}}

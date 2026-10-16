@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+<title id="title">城市名错字与手动加字对照示意</title><desc id="desc">本来要写深圳，左侧示例故意误写成深川，红圈标出川字；右侧在文字框中手动输入正确的深圳。两边是相同的山、建筑和栈道图案。</desc>
+<defs>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#345948" flood-opacity=".12"/></filter>
+ <g id="scene"><rect width="332" height="204" rx="24" fill="#dcefeb"/><path d="M0 138Q82 116 148 145T332 143V204H0Z" fill="#8acfd6"/><path d="M0 149Q74 136 134 158T332 155M0 174Q64 156 148 181T332 176" stroke="#d9f7ef" stroke-width="4" fill="none"/><path d="M17 138 62 59 118 138Z" fill="#89b178"/><path d="M53 138 104 40 158 138Z" fill="#4d8d6e"/><path d="M76 134Q105 115 93 88T111 48" fill="none" stroke="#ecdbb0" stroke-width="6"/><rect x="155" y="100" width="136" height="44" rx="4" fill="#eddfbd"/><rect x="182" y="107" width="29" height="37" fill="#598a92"/><rect x="233" y="107" width="29" height="37" fill="#598a92"/><path d="M144 91Q180 109 222 77Q266 109 307 91L294 113H157Z" fill="#e68f73"/><path d="M265 140Q222 163 281 203" fill="none" stroke="#e8cd9e" stroke-width="20"/><path d="M254 136Q207 163 268 204" fill="none" stroke="#768d83" stroke-width="3"/><path d="M249 145V130M234 156V141M242 181V165M261 202V187" stroke="#768d83" stroke-width="3"/><circle cx="282" cy="42" r="16" fill="#f6c68b"/></g>
+</defs>
+<rect width="960" height="460" rx="24" fill="#f6f4e9"/>
+<g font-family="'Microsoft YaHei','Noto Sans SC',sans-serif">
+ <rect x="28" y="25" width="415" height="407" rx="22" fill="#fff9f2" stroke="#efd9cd"/><rect x="517" y="25" width="415" height="407" rx="22" fill="#f3faf5" stroke="#cfdfd2"/>
+ <text x="235" y="68" text-anchor="middle" font-size="23" font-weight="700" fill="#955747">文字出错示意</text><text x="725" y="68" text-anchor="middle" font-size="23" font-weight="700" fill="#376653">最后手动加字</text>
+ <g filter="url(#shadow)"><use href="#scene" x="70" y="91"/><use href="#scene" x="559" y="91"/></g>
+ <rect x="85" y="299" width="302" height="67" rx="12" fill="#f8ebdd"/>
+ <text x="236" y="345" text-anchor="middle" fill="#46665c" font-size="42" font-weight="700" letter-spacing="10">深川</text><ellipse cx="262" cy="334" rx="31" ry="28" fill="none" stroke="#cb775f" stroke-width="3" transform="rotate(-8 262 334)"/>
+ <text x="236" y="405" text-anchor="middle" font-size="18" fill="#906356">想写“深圳”，却写成了“深川”</text>
+ <rect x="574" y="299" width="302" height="67" rx="4" fill="#fffef9" stroke="#74a891" stroke-width="2" stroke-dasharray="6 4"/>
+ <g fill="#fff" stroke="#74a891" stroke-width="2"><rect x="570" y="295" width="8" height="8"/><rect x="872" y="295" width="8" height="8"/><rect x="570" y="362" width="8" height="8"/><rect x="872" y="362" width="8" height="8"/></g>
+ <text x="725" y="345" text-anchor="middle" fill="#376653" font-size="42" font-weight="700" letter-spacing="10">深圳</text><path d="M794 313v38" stroke="#74a891" stroke-width="2"/>
+ <text x="725" y="405" text-anchor="middle" font-size="18" fill="#4e7562">用文字框输入，再检查一遍</text>
+ <circle cx="480" cy="221" r="22" fill="#deebe1"/><path d="M470 221h20m-7-7 7 7-7 7" fill="none" stroke="#578a71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>

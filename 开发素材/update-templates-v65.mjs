@@ -1,0 +1,24 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const root='D:/AI/AITrainingCamp/platform/';
+const edit=async(name,fn)=>{const p=root+name;await writeFile(p,fn(await readFile(p,'utf8')));};
+await edit('dist/work-template.js',s=>{
+ s=s.replace(" 'low-01':", " 'low-00':{name:'我的小诗卡',pages:['诗稿与修改'],titles:['校园的早晨'],cells:[['初稿','我的追问','我的终稿']],texts:[['课堂文字样例：\\n小树伸个懒腰\\n书包跟我走进学校\\n铃声叫醒小操场\\n新的一天在招手','保留第1、2、4行，只改第3行，换成我平时会说的词。','把自己最后选定的四行诗放在这里。\\nAI起草，我修改了：']],columns:1,textOnly:true,textLimit:300},\n 'low-01':");
+ s=s.replace(/ 'low-06':\{[^\n]+/," 'low-06':{schema:2,name:'七页学习纪念册',pages:['封面','校园小诗','冰箱贴','古诗配图','表情包','春游折页','游戏盒'],titles:['我的AI学习纪念册','我写的小诗','我的家乡冰箱贴','我的古诗配图','我的表情包','我的春游折页','我的课间游戏盒'],cells:Array.from({length:7},()=>['作品与我的发现']),texts:[['我最想介绍的一页：\\n我自己决定了：\\n下次想做：'],...Array.from({length:6},()=>['我选了：\\n我改了：\\n我发现：'])],columns:1,textPages:[1],textLimit:300}");
+ s=s.replace("const model={version:1,", "const model={version:1,schema:s.schema||1,");
+ const before="if(id==='low-06')for(let p=0;p<5;p++){";
+ const start=s.indexOf(before),end=s.indexOf("if(id==='studio-02'||id==='studio-03')",start);
+ s=s.slice(0,start)+`if(id==='low-06')for(let p=1;p<=6;p++){const sourceId='low-'+String(p-1).padStart(2,'0'),d=draftFor(sourceId);model.text[key(p,0)]=(sourceId==='low-00'?d.templateDesign?.text?.['0-2']:null)||d.reflection||s.texts[p][0];const ref=d.templateDesign?.images?.['0-0']||d.files?.find(f=>f.mime.startsWith('image/'));if(ref){model.images[key(p,0)]=ref;model.sources[key(p,0)]=d.templateDesign?.sources?.['0-0']||'自己的文件';}}`+s.slice(end);
+ s=s.replaceAll("id==='low-05'||id==='low-06'&&p===5","id==='low-05'");
+ s=s.replaceAll("!s.textOnly&&id!=='low-04'","!s.textOnly&&!s.textPages?.includes(p)&&id!=='low-04'").replaceAll("!spec.textOnly&&l.id!=='low-04'","!spec.textOnly&&!spec.textPages?.includes(p)&&l.id!=='low-04'");
+ s=s.replace("let m={...initial(l.id),...draftFor(l.id).templateDesign}","const saved=draftFor(l.id).templateDesign;let m={...initial(l.id),...(spec.schema&&saved?.schema!==spec.schema?{}:saved)}");
+ s=s.replace("let id=l.id==='low-06'?`low-0${m.page+1}`:l.id;","let id=l.id==='low-06'?(m.page===0?'low-06':'low-'+String(m.page-1).padStart(2,'0')):l.id;");
+ s=s.replace("const img=await loadImage(id==='low-01'?'./assets/hometown-magnet.png':`./assets/${id}-clay-kit.png`);","const img=await loadImage(id==='low-01'?'./assets/hometown-magnet.png':id==='low-06'?'./assets/low-06-scrapbook-kit.png':`./assets/${id}-clay-kit.png`);");
+ s=s.replace("if(l.id==='low-06'&&m.page===5){sx=cut[1];sy=cut[3];w=img.naturalWidth-sx;h=img.naturalHeight-sy;}","");
+ s=s.replace("if(data.type!=='xingya-editable-work'", "if(l.id==='low-06'&&data.model?.schema!==2)throw Error('这是旧版纪念册备份，请保留原文件，新版需使用七页纪念册备份');if(data.type!=='xingya-editable-work'");
+ s=s.replace("${l.id==='low-04'?'文字内容':'图片说明'}","${spec.textOnly||spec.textPages?.includes(p)||l.id==='low-04'?'文字内容':'图片说明'}");
+ return s;
+});
+await edit('dist/curriculum-revision.js',s=>s.replace("art:'poem',workspaces:['text']","art:'poem',workspaces:[]"));
+await edit('dist/course-data.js',s=>s.replace("export const assetPaths={","export const assetPaths={scrapbook:'./assets/low-06-scrapbook-kit.png',"));
+await edit('dist/lesson-light.css',s=>s+`\n.code-word-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.code-word-cards article{padding:16px;background:#eef5ee;border-radius:12px}.code-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.code-layout>*,.code-lab{min-width:0}.code-layout textarea{font:14px/1.6 Consolas,monospace;min-height:560px;white-space:pre;overflow:auto}.code-preview{width:100%;height:560px;border:1px solid #c4d8ca;border-radius:12px;background:#fbfcf5}.code-version{padding:14px;margin:12px 0;background:#edf4ed;border-radius:12px}@media(max-width:800px){.code-layout{grid-template-columns:1fr}.code-word-cards{grid-template-columns:1fr}.code-layout textarea{min-height:340px}.code-preview{height:560px}}\n`);
+console.log('Updated poem and capstone templates, removed capstone game and migrated its layout.');

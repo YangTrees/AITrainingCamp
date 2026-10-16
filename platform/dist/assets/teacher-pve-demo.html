@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;margin:16px;color:#274c43;background:#fbfcf5}button,select{font:inherit;padding:8px;margin:4px}canvas{display:block;max-width:100%;height:auto;background:#e8f3e8;border:2px solid #629c82}p{min-height:24px}</style><h2>星光采集员</h2>
+<label>模式 <select id="mode"><option value="60">普通60秒</option><option value="90">新手90秒</option></select></label>
+<button onclick="startGame()">开始 / 重新开始</button>
+<p id="info">收集5颗星，避开巡逻者</p><canvas id="board" width="400" height="320"></canvas>
+<div><button onclick="move(0,-1)" aria-label="向上" title="向上">↑</button><button onclick="move(-1,0)" aria-label="向左" title="向左">←</button><button onclick="move(1,0)" aria-label="向右" title="向右">→</button><button onclick="move(0,1)" aria-label="向下" title="向下">↓</button></div>
+<script>
+const TARGET = 5;
+const LIVES = 3;
+let player, stars, enemy, score, hearts, remaining, status, timer;
+const ctx=document.getElementById('board').getContext('2d');
+function startGame() {
+  clearInterval(timer);
+  player={x:0,y:0}; enemy={x:7,y:3};
+  stars=[{x:2,y:0},{x:3,y:2},{x:5,y:4},{x:8,y:1},{x:9,y:7}];
+  score=0; hearts=LIVES;
+  // 任务：改为Number(document.getElementById('mode').value)，接上模式选项。
+  remaining=60;
+  status='playing'; draw();
+  timer=setInterval(()=>{
+    if(status!=='playing') return;
+    remaining-=1;
+    enemy.x=enemy.x===7?8:7;
+    checkCollision();
+    if(status==='playing' && remaining<=0) finish('lost');
+    draw();
+  },1000);
+}
+function move(dx,dy) {
+  if(status!=='playing') return; // 结束后不能继续移动
+  player.x=Math.max(0,Math.min(9,player.x+dx));
+  player.y=Math.max(0,Math.min(7,player.y+dy));
+  const index=stars.findIndex(p=>p.x===player.x && p.y===player.y);
+  if(index>=0) {stars.splice(index,1);score+=1;}
+  if(score>=TARGET) {finish('won');draw();return;}
+  checkCollision(); draw();
+}
+function checkCollision() {
+  if(status!=='playing') return;
+  if(player.x===enemy.x && player.y===enemy.y) {
+    hearts-=1; player={x:0,y:0};
+    if(hearts<=0) finish('lost');
+  }
+}
+function finish(result) {
+  status=result;
+  clearInterval(timer);
+}
+function draw() {
+  ctx.clearRect(0,0,400,320);
+  ctx.fillStyle='#edac45';stars.forEach(p=>ctx.fillRect(p.x*40+12,p.y*40+12,16,16));
+  ctx.fillStyle='#d47579';ctx.fillRect(enemy.x*40+6,enemy.y*40+6,28,28);
+  ctx.fillStyle='#328873';ctx.fillRect(player.x*40+6,player.y*40+6,28,28);
+  document.getElementById('info').textContent=(status==='won'?'获胜':status==='lost'?'游戏结束':'游戏进行中')+' · 星 '+score+'/'+TARGET+' · 心 '+hearts+' · '+remaining+'秒';
+}
+document.addEventListener('keydown',event=>{
+  const arrows={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+  if(arrows[event.key]) {event.preventDefault();move(...arrows[event.key]);}
+});
+player={x:0,y:0};enemy={x:7,y:3};
+stars=[{x:2,y:0},{x:3,y:2},{x:5,y:4},{x:8,y:1},{x:9,y:7}];
+score=0;hearts=LIVES;remaining=60;status='ready';draw();
+document.getElementById('info').textContent='收集5颗星，避开巡逻者。点击开始试玩。';
+</script></html>

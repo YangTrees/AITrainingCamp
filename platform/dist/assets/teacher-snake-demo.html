@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;margin:16px;color:#274c43;background:#fbfcf5}button,select{font:inherit;padding:8px;margin:4px}canvas{display:block;max-width:100%;height:auto;background:#e8f3e8;border:2px solid #629c82}p{min-height:24px}</style><h2>我的太空贪吃蛇</h2>
+<button onclick="startGame()">开始 / 重新开始</button>
+<p id="info">按方向键移动，也可以使用下方按钮</p>
+<canvas id="board" width="360" height="360"></canvas>
+<div><button onclick="turn(0,-1)" aria-label="向上" title="向上">↑</button><button onclick="turn(-1,0)" aria-label="向左" title="向左">←</button><button onclick="turn(1,0)" aria-label="向右" title="向右">→</button><button onclick="turn(0,1)" aria-label="向下" title="向下">↓</button></div>
+<script>
+// 第一项任务：把300改成700，让蛇慢下来。
+const STEP_MS = 300;
+const SNAKE_COLOR = '#328873';
+const SIZE = 12;
+let snake, direction, nextDirection, food, score, status, timer;
+const ctx = document.getElementById('board').getContext('2d');
+function startGame() {
+  clearInterval(timer); // 重开先停止旧计时器
+  snake = [{x:3,y:5},{x:2,y:5},{x:1,y:5}];
+  direction = {x:1,y:0}; nextDirection = direction;
+  score = 0; status = 'playing'; food = {x:5,y:5};
+  draw(); timer = setInterval(moveOneStep, STEP_MS);
+}
+function turn(x,y) {
+  if (status !== 'playing') return;
+  if (x === -direction.x && y === -direction.y) return;
+  nextDirection = {x,y};
+}
+function newFood() {
+  const free = [];
+  for (let x=0;x<SIZE;x++) for (let y=0;y<SIZE;y++) {
+    if (!snake.some(p=>p.x===x && p.y===y)) free.push({x,y});
+  }
+  if (!free.length) {finish('填满棋盘，你赢了！'); return null;}
+  return free[Math.floor(Math.random()*free.length)];
+}
+function moveOneStep() {
+  if (status !== 'playing') return;
+  direction = nextDirection;
+  const head = {x:snake[0].x+direction.x, y:snake[0].y+direction.y};
+  const eating = food && head.x===food.x && head.y===food.y;
+  const body = eating ? snake : snake.slice(0,-1);
+  if (head.x<0 || head.x>=SIZE || head.y<0 || head.y>=SIZE || body.some(p=>p.x===head.x && p.y===head.y)) {
+    finish('碰到了，重新开始试试'); return;
+  }
+  snake.unshift(head);
+  if (eating) {score += 1; food = newFood();} else snake.pop();
+  draw();
+}
+function finish(message) {
+  clearInterval(timer); status = 'ended';
+  document.getElementById('info').textContent = message+' · 得分 '+score;
+}
+function draw() {
+  ctx.clearRect(0,0,360,360);
+  ctx.fillStyle = SNAKE_COLOR;
+  snake.forEach(p=>ctx.fillRect(p.x*30+2,p.y*30+2,26,26));
+  if (food) {ctx.fillStyle='#ed9c58';ctx.fillRect(food.x*30+6,food.y*30+6,18,18);}
+  if (status==='playing') document.getElementById('info').textContent='得分 '+score+' · 每步 '+STEP_MS+' 毫秒';
+}
+document.addEventListener('keydown',event=>{
+  const arrows={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+  if(arrows[event.key]) {event.preventDefault();turn(...arrows[event.key]);}
+});
+snake=[{x:3,y:5},{x:2,y:5},{x:1,y:5}];
+direction={x:1,y:0};nextDirection=direction;
+score=0;status='ready';food={x:5,y:5};draw();
+document.getElementById('info').textContent='点击开始，预览内按方向键或按钮移动';
+</script></html>

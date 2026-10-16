@@ -1,0 +1,23 @@
+.home-route .course-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:20px;align-items:stretch}
+.home-route .lesson-art.annual-cover{display:block;padding:0;aspect-ratio:3/2;height:auto!important;background:#fff8e8}
+.home-course-picture{position:absolute;inset:0;overflow:hidden}
+.home-course-picture .home-cover-svg{display:block;width:100%;height:100%;overflow:hidden}
+.home-route .annual-cover img.home-single-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;transform:none!important}
+.home-route .lesson-art.annual-cover .number,.home-route .lesson-art.annual-cover .label{background:rgba(3,17,30,.72);border:1px solid rgba(208,243,250,.4);color:#fff;border-radius:999px;padding:4px 8px}
+.home-route .lesson-art.annual-cover .number{position:absolute!important;left:12px;top:12px;z-index:2;font-size:.77rem;letter-spacing:.12em}
+.home-route .lesson-art.annual-cover .label{position:absolute!important;right:12px;top:12px;left:auto;bottom:auto;z-index:2;font-size:.7rem;max-width:94%}
+.home-route .lesson-art.annual-cover::after{inset:auto 0 0;height:34px;background:linear-gradient(0deg,rgba(3,12,23,.12),transparent)}
+.home-route .lesson-body h3{font-size:1.2rem;line-height:1.5}
+.home-route .lesson-body .course-subtitle{font-size:14px;line-height:1.5;color:#d5e3e8;margin:0 0 5px}
+.home-route .course-points{list-style:none;margin:0;padding:0;display:grid;gap:7px;min-height:111px}
+.home-route .course-points li{position:relative;padding-left:18px;color:#b8ccd4;font-size:13px;line-height:1.55}
+.home-route .course-points li::before{content:'';position:absolute;left:1px;top:.62em;width:7px;height:7px;border-radius:50%;background:#72d4b0}
+.home-route .lesson-card:nth-child(4n+2) .course-points li::before{background:#ffc56c}
+.home-route .lesson-card:nth-child(4n+3) .course-points li::before{background:#78c9ed}
+.home-route .lesson-card:nth-child(4n+4) .course-points li::before{background:#c4a4ff}
+.home-route .lesson-body .course-result{margin:3px 0 0;padding:12px 0 0;border-top:1px solid rgba(177,219,235,.17);color:#f1f3e5;font-size:13px;line-height:1.5}
+.home-route .course-result strong{color:#8fdfbe;margin-right:5px}
+.home-route .lesson-meta{padding-top:13px}
+@media(max-width:550px){.home-route .lesson-body .course-subtitle{font-size:13px}.home-route .lesson-body h3{font-size:18px}.home-route .lesson-art.annual-cover .number{left:10px;top:10px}.home-route .lesson-art.annual-cover .label{right:10px;top:10px}.home-route .course-points{min-height:0}}
+@media(max-width:1200px){.home-route .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:620px){.home-route .course-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:16px}}
