@@ -6,9 +6,9 @@ export const blessings=[
  {words:'生日快乐',lines:['生日蜡烛亮起来','日记又添新一页','快把心愿悄悄说','乐得朋友笑开花'],revision:'日子装满小惊喜'}
 ];
 export const notices=[
- {id:'science',event:'校园科学展',time:'10月10日14:00',place:'A教室',items:'纸和笔',text:'星芽校园科学展于10月10日14:00在A教室举行，免费参加，请带纸和笔。'},
- {id:'reading',event:'好书分享会',time:'11月3日15:00',place:'图书角',items:'一本喜欢的书',text:'星芽好书分享会将于11月3日15:00在图书角举行。每位同学请带一本喜欢的书，准备介绍其中的一段故事。'},
- {id:'plane',event:'纸飞机挑战',time:'11月8日13:30',place:'风雨操场',items:'两张A4纸',text:'星芽纸飞机挑战定在11月8日13:30，地点是风雨操场。请带两张A4纸，现场折一架自己的纸飞机。'}
+ {id:'science',event:'校园科学展',time:'10月10日14:00',place:'A教室',items:'纸和笔',text:'团团点点校园科学展于10月10日14:00在A教室举行，免费参加，请带纸和笔。'},
+ {id:'reading',event:'好书分享会',time:'11月3日15:00',place:'图书角',items:'一本喜欢的书',text:'团团点点好书分享会将于11月3日15:00在图书角举行。每位同学请带一本喜欢的书，准备介绍其中的一段故事。'},
+ {id:'plane',event:'纸飞机挑战',time:'11月8日13:30',place:'风雨操场',items:'两张A4纸',text:'团团点点纸飞机挑战定在11月8日13:30，地点是风雨操场。请带两张A4纸，现场折一架自己的纸飞机。'}
 ];
 export const factFields=[['time','时间'],['place','地点'],['items','要带的东西']];
 export const getNotice=id=>notices.find(x=>x.id===id)||notices[0];

@@ -6,7 +6,7 @@ export const assetPaths={};
 export const lessons=Object.values(aiUseCourses).map(c=>{
  const teaching=teachingContent[c.id];
  assetPaths[c.artwork]=artworks[c.artwork];
- return {...c,elective:false,art:c.artwork,asset:artworks[c.artwork],summary:c.task,sourceId:`${tracks[c.track].name} 第${String(c.globalNumber).padStart(2,'0')}课`,prompt:c.prompt,standardPrompt:c.prompt,teaching,workspaces:c.kind==='program'?['program']:c.kind==='recognition'?['verify']:[],primaryWorkspace:c.kind==='program'?'program':null,checks:c.checks,boundary:'看实际结果，按自己的要求检查；不确定的内容要找依据。',cards:c.guide.map((text,i)=>({id:c.id+'-'+i,title:['说清我的想法','亲自看与试','保存我的作品'][i],text})),contentVersion:'10.0.0',assetsMode:'teaching-sample'};
+ return {...c,elective:false,art:c.artwork,asset:artworks[c.artwork],summary:c.task,sourceId:`${tracks[c.track].name} 第${String(c.globalNumber).padStart(2,'0')}课`,prompt:c.prompt,standardPrompt:c.prompt,teaching,workspaces:c.kind==='program'?['program']:c.kind==='recognition'?['verify']:[],primaryWorkspace:c.kind==='program'?'program':null,checks:c.checks,boundary:'看实际结果，按自己的要求检查；不确定的内容要找依据。',cards:c.guide.map((text,i)=>({id:c.id+'-'+i,title:['说清我的想法','亲自看与试','保存我的作品'][i],text})),contentVersion:c.globalNumber>=5&&![13,16].includes(c.globalNumber)?'14.0.0':c.id==='earth-16'?'13.0.0':['earth-01','earth-13'].includes(c.id)?'11.0.0':'12.0.0',assetsMode:'teaching-sample'};
 });
 export const lessonById=id=>lessons.find(l=>l.id===id);
 export const workspaceNames={program:'打开程序体验',verify:'AI侦探练习',image:'历史图像练习',poem:'历史古诗练习',storybook:'历史绘本记录',stickers:'历史表情练习',tour:'历史路线记录',wordplay:'历史文字记录',spinner:'历史活动转盘',snake:'历史贪吃蛇',portfolio:'历史纪念册',code:'历史程序记录',agent:'历史故事助手',study:'历史学习提示',pve:'历史收星游戏',map:'历史课程回顾'};

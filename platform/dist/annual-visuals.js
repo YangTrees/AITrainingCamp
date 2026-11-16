@@ -5,6 +5,11 @@ const cuts={spring:[746,790,485,528],future:[760,776,503,520],games:[760,776,503
 export function artPanel(l,panel=0){
  const replacement=courseImageUpdates[l.globalNumber];
  if(replacement){
+  if([8,9].includes(l.globalNumber)){
+   const baseX=l.globalNumber===8?776:0,baseY=l.globalNumber===8?520:0;
+   const x=baseX+(panel%2?380:0),y=baseY+(panel>1?252:0);
+   return {src:replacement.src,ratio:'380 / 252',crop:`width:${1536/380*100}%;height:${1024/252*100}%;left:${-x/380*100}%;top:${-y/252*100}%;`};
+  }
   if(replacement.single)return {src:replacement.src,ratio:'3 / 2',crop:'width:100%;height:100%;object-fit:contain;left:0;top:0',single:true};
   const selected=replacement.panel,[left,right,top,bottom]=freshCuts,x=selected%2?right:0,y=selected>1?bottom:0,w=selected%2?1536-right:left,h=selected>1?1024-bottom:top;
   return {src:replacement.src,ratio:`${w} / ${h}`,crop:`width:${1536/w*100}%;height:${1024/h*100}%;left:${-x/w*100}%;top:${-y/h*100}%;`};
@@ -22,8 +27,9 @@ export function artwork(l,panel=0,interactive=true,caption='课堂参考素材')
 // Homepage frames can change shape. SVG preserves the source crop's proportions
 // without tying the illustration's height to the card's text or badges.
 export function coverArtwork(l,panel=0){
- const label=e(l.title+'课程插画'),key=l.artwork||l.art,replacement=courseImageUpdates[l.globalNumber],src=replacement?.src||l.asset;
- if(replacement?.single||key==='magnet')return `<div class="home-course-picture"><img class="home-single-cover" src="${src}" alt="${label}" loading="lazy"></div>`;
+ if(l.coverSrc)return `<div class="home-course-picture"><img class="home-single-cover" src="${e(l.coverSrc)}" alt="${e(l.title)}课程插画" loading="lazy"></div>`;
+ const label=e(l.title+'课程插画'),key=l.artwork||l.art,replacement=courseImageUpdates[l.globalNumber],src=replacement?.coverSrc||replacement?.src||l.asset;
+ if(replacement?.coverSrc||replacement?.single||(!replacement&&key==='magnet'))return `<div class="home-course-picture"><img class="home-single-cover" src="${src}" alt="${label}" loading="lazy"></div>`;
  const [left,right,top,bottom]=replacement?freshCuts:cuts[key]||earthCuts[key]||[768,768,512,512],selected=replacement?.panel??panel;
  const x=selected%2?right:0,y=selected>1?bottom:0,w=selected%2?1536-right:left,h=selected>1?1024-bottom:top;
  const clip=`home-cover-${l.id}-${panel}`;

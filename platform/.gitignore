@@ -2,3 +2,14 @@ node_modules/
 test-results/
 *.zip
 *.log
+
+/artifacts/
+.env
+.env.*
+!.env.example
+.bailian-runtime/
+/hosting/node_modules/
+/hosting/dist/
+/dist/server/
+/dist/client/
+/dist/.openai/

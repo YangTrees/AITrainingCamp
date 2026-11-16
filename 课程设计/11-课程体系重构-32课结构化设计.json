@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "designRevision": "2026-10-26-r1",
+  "status": "design-draft-not-runtime",
+  "publishedBaselineVersion": 43,
+  "sourceDocument": "11-课程体系重构与逐课教学设计-概念到实践.md",
+  "lessonCount": 32,
+  "tracks": [
+    {
+      "id": "earth",
+      "name": "地球班",
+      "numbers": [
+        1,
+        16
+      ],
+      "ages": "9—14岁"
+    },
+    {
+      "id": "mars",
+      "name": "火星班",
+      "numbers": [
+        17,
+        32
+      ],
+      "ages": "12—16岁"
+    }
+  ],
+  "classroomPhases": [
+    "故事开场（背景、角色遇到的事与本课任务）",
+    "AI探索站（IP角色图解、目标与概念原理）",
+    "参考示例",
+    "操作引导",
+    "实践动手",
+    "结果呈现"
+  ],
+  "modules": [
+    {
+      "start": 1,
+      "end": 4,
+      "name": "认识AI"
+    },
+    {
+      "start": 5,
+      "end": 8,
+      "name": "学习、生活与声音"
+    },
+    {
+      "start": 9,
+      "end": 12,
+      "name": "图像表达"
+    },
+    {
+      "start": 13,
+      "end": 16,
+      "name": "交互作品"
+    },
+    {
+      "start": 17,
+      "end": 20,
+      "name": "森林探险项目"
+    },
+    {
+      "start": 21,
+      "end": 24,
+      "name": "资料、数据与助手"
+    },
+    {
+      "start": 25,
+      "end": 28,
+      "name": "完整短片项目"
+    },
+    {
+      "start": 29,
+      "end": 32,
+      "name": "判断、说明与作品展"
+    }
+  ],
+  "note": "参考页用于标明借鉴方向，不表示原资料含有本稿的新课名或全部设计。旧课来源仅供素材与作品迁移，不自动继承完成状态。",
+  "lessons": [
+    {
+      "designKey": "next-01",
+      "number": 1,
+      "track": "earth",
+      "module": "认识AI",
+      "title": "和点点写一首校园小诗",
+      "goals": [
+        "认识文字AI的输入与输出",
+        "给出主题和具体内容",
+        "读懂并选择自己的诗稿"
+      ],
+      "conceptQuestion": "补充主题和条件，为什么会影响AI写出的诗？",
+      "narration": "文字大模型先从大量文字中学习表达规律，使用时会根据当前的文字和要求接着生成内容。它能把“小树、书包、铃声”写成诗，也可能写得不合心意。补充条件会影响接下来的回答；生成的文字还要自己读。",
+      "diagramAndExperiment": "展示“主题与要求→模型结合上下文生成→诗稿”。同一个校园主题，先看“写首诗”，再看“写四行，出现小树、书包和铃声”；讲解后让学生找出两种要求分别限制了什么。预制诗稿明确标注为课堂对照，不伪装成现场生成。",
+      "demonstrationAndGuide": "看一张能读清四行诗的诗卡。老师示范输入、发送、继续对话；说明希望换哪一行，并检查其他三行是否保留。",
+      "practiceAndUpgrade": "选一个校园场景和三样事物，写出四行诗，读后决定采用或修改。创意升级可把四字祝福藏进每行开头，在同一课体验额外格式条件。",
+      "promptTemplate": "帮我写一首关于〔校园场景〕的四行小诗，出现〔三样事物〕，用我能听懂的话。我读完后会告诉你想改哪一句。先给文字，不配图。",
+      "artifactAndChecks": "校园小诗卡；①主题和事物对应；②四行都能读懂；③能指出一处自己的选择，并说明补充要求为什么有用。",
+      "reusableLegacySources": [
+        "earth-01",
+        "earth-02"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        11,
+        14,
+        17
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-02",
+      "number": 2,
+      "track": "earth",
+      "module": "认识AI",
+      "title": "帮校园通知找重点",
+      "goals": [
+        "认识“根据资料回答”",
+        "提取三项消息",
+        "把没有依据的内容找出来"
+      ],
+      "conceptQuestion": "AI整理的消息，怎样知道来自原通知？",
+      "narration": "AI能整理给它的资料，但整理得顺不代表每条都来自原文。原文没写的事情，不能当成已经发生。让它指出依据，再回原文看，才能知道这句话能不能留下。",
+      "diagramAndExperiment": "原通知与三条重点用同色连线；另有一条“现场送礼物”找不到连线。讲清“有依据、冲突、没说”后，学生给四条消息找出处。",
+      "demonstrationAndGuide": "展示可点击回看原句的通知重点卡。老师粘贴课堂模拟通知，要求只整理时间、地点、物品；逐项比对。",
+      "practiceAndUpgrade": "整理一份新的课堂通知，保留依据。创意升级是把已核实的消息改成一封简短邀请，换语气但不改事实；不再另占一课。",
+      "promptTemplate": "只根据下面这份通知，整理时间、地点和要带的东西。每项后面引用对应原句；没写的就说“通知里没写”。不要补充奖品、报名或交通安排。通知：〔原文〕。",
+      "artifactAndChecks": "通知重点卡；①三项能对上原文；②未提供的消息写清楚；③能解释“AI说了”为什么还不够。",
+      "reusableLegacySources": [
+        "earth-03",
+        "earth-04"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        14
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-03",
+      "number": 3,
+      "track": "earth",
+      "module": "认识AI",
+      "title": "看图制作失物招领卡",
+      "goals": [
+        "认识图像输入",
+        "区分看到的特征与猜测",
+        "把图片与准确文字组合"
+      ],
+      "conceptQuestion": "图片里能看到的事情和猜出来的事情有什么不同？",
+      "narration": "能处理图片和文字的模型，可以根据画面回答问题。它需要辨认颜色、形状和物体，但也会看漏或认错。照片看不出是谁丢的、里面装了什么，就应该说明不知道。",
+      "diagramAndExperiment": "“物品照片→辨认可见特征→文字描述”。用同一个水杯的清楚图与遮挡图，比较能确定的内容；学生把“蓝色杯身”和“某同学的杯子”分别放到观察或猜测区。",
+      "demonstrationAndGuide": "使用没有个人信息的课堂物品图片。示范上传、询问可见特征、放大核对，删除关于失主的猜测。",
+      "practiceAndUpgrade": "为一件示例物品制作招领卡。创意升级增加一个需要向认领者核实的问题，但不公开个人联系方式或完整身份信息。",
+      "promptTemplate": "观察这张物品照片，只描述看得见的颜色、外形和图案，再写一张简短失物招领卡。看不清的地方说“看不清”，不要猜失主、价格或内部物品。图片：〔选择图片〕。",
+      "artifactAndChecks": "图文招领卡；①特征在图中可见；②猜测没有被写成事实；③认领方式使用老师指定的课堂渠道。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        10,
+        11
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-04",
+      "number": 4,
+      "track": "earth",
+      "module": "认识AI",
+      "title": "教AI认出三种树叶",
+      "goals": [
+        "认识示例与标签",
+        "体验训练和测试",
+        "发现样本单一会影响识别"
+      ],
+      "conceptQuestion": "教AI的示例和测试它的新图，为什么要分开？",
+      "narration": "分类模型可以从一批带名称的示例中学习怎样区分图片。教过它的图叫训练示例，没见过的新图用来测试。只给一种角度或背景，它可能记住了不该记的线索。",
+      "diagramAndExperiment": "“带标签的树叶图→训练→用新图测试”。训练框展开三张卡：数据是提供的示例，算法是学习与区分的方法，算力是执行计算的资源。实验保持方法与资源不变，先看每类都拍在不同颜色纸上的材料，再增加相同背景、不同方向的图片；比较同一组新图的识别变化。用颜色点示意分类时，标明这是教学简化模型，不把这个实验说成算力越大识别就一定越准。",
+      "demonstrationAndGuide": "展示三类教师确认过的树叶分类器及失败例。老师示范添加标签、分开训练与测试材料、运行训练、提交新图。",
+      "practiceAndUpgrade": "使用经核对的材料集训练三类树叶分类器，记录至少两张未用于训练的新图。创意升级加入一种光线或方向不同的图片，观察是否需要补充示例。",
+      "promptTemplate": "这里是我给三种树叶准备的示例〔材料说明〕。请帮我检查每类是否都有不同角度和背景，并指出哪些图应该留作测试，不要声称你已经替我完成训练。",
+      "artifactAndChecks": "可使用的分类器和新图测试记录；①三类标签无误；②测试图没用于本次训练；③能解释一次错认可能与哪些材料有关。正式课必须有真实训练与预测能力；纯规则演示只用于讲解，不能冒充已训练模型。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        12
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-05",
+      "number": 5,
+      "track": "earth",
+      "module": "学习、生活与声音",
+      "title": "请AI做一个只给提示的学习搭子",
+      "goals": [
+        "给出学习背景",
+        "要求先提示后作答",
+        "自己完成并核对一道题"
+      ],
+      "conceptQuestion": "怎样让AI帮助自己思考，而不只是拿到答案？",
+      "narration": "模型不知道你已经学会了什么，要由你说明。可以约定它先问问题、一次给一个提示；这种约定影响回答方式，不会让它自动拥有老师的全部判断。解题结论仍需核对。",
+      "diagramAndExperiment": "比较“直接给答案”和“先问我卡在哪里”的两条对话路径。讲清提示的用途后，学生选择哪条提示帮助自己继续想，而不是只看哪段更长。",
+      "demonstrationAndGuide": "使用老师提供且有答案的一道生活数学题。示范说明已学内容、请求一个提示、自己写下一步，再核对答案。",
+      "practiceAndUpgrade": "选择一题完成“问题—提示—我的解法—核对”。创意升级让AI换一个类似情境，自己独立尝试，不要求公开完整错题本或个人成绩。",
+      "promptTemplate": "我正在学〔知识点〕，这道题是〔老师提供的题目〕。先别给答案，先问我卡在哪里。每次只给一个我能继续想的提示，等我回答后再继续。最后帮我核对解法，有不确定的地方直接说明。",
+      "artifactAndChecks": "一份学习练习；①保留自己的解法；②提示与问题相关；③用标准答案或老师核对结论，而不只凭AI的肯定。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        15
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-06",
+      "number": 6,
+      "track": "earth",
+      "module": "学习、生活与声音",
+      "title": "安排一次校园参观",
+      "goals": [
+        "分清目标与限制",
+        "提出能执行的顺序",
+        "发现计划中的冲突"
+      ],
+      "conceptQuestion": "为什么看起来顺畅的计划，还可能做不到？",
+      "narration": "AI能根据条件提出计划，但不会替你确认真实场馆是否开放。地点、开放顺序、休息和行动限制都应作为资料提供。文字顺畅的计划，也可能安排了同时发生的两件事。",
+      "diagramAndExperiment": "“目标＋场地资料＋限制→候选计划→人工检查”。拖动三张地点卡；当两个项目冲突或用了未开放地点时，图上显示冲突原因，而非只提示“错了”。",
+      "demonstrationAndGuide": "展示教师提供的虚构校园导览地图、开放安排与完成路线。示范先提供资料，再核对每个地点是否能去。",
+      "practiceAndUpgrade": "为来访同学安排三个参观点和一次休息。创意升级加入“有同伴走楼梯不方便”的条件，提出可达路线，实际场地由老师确认。",
+      "promptTemplate": "根据这份校园地图与开放资料〔粘贴〕，安排一次参观。我们想看〔三个地点〕，需要〔休息与行动条件〕。列出先后顺序，说明用了哪条资料。条件冲突时先告诉我，不要编新地点或开放安排。",
+      "artifactAndChecks": "参观计划；①地点有资料支持；②顺序没有已知冲突；③能说出一个需要由人确认的实际条件。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        11
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-07",
+      "number": 7,
+      "track": "earth",
+      "module": "学习、生活与声音",
+      "title": "把口述变成校园广播",
+      "goals": [
+        "区分语音转文字与文字转语音",
+        "校对识别稿",
+        "生成能听清的广播"
+      ],
+      "conceptQuestion": "把声音变成文字和把文字读成声音，是一回事吗？",
+      "narration": "语音识别把声音转成文字，语音合成把文字读成声音，它们是不同任务。识别可能听错同音词；合成也可能读错多音字。经过校对的稿子，才适合拿去播。",
+      "diagramAndExperiment": "“说话录音→识别稿→人工校对→合成音频”。听一段含多音字的课堂录音，学生先核对文字，再比较两种朗读；不用模仿真实同学或老师的声音。",
+      "demonstrationAndGuide": "展示可回听的录音、校对稿和广播。老师示范录入或上传、修改识别错误、选择通用合成音色、回听。",
+      "practiceAndUpgrade": "用虚构校园活动录一段话，校对后制作广播。创意升级为低年级听众改短句，保留日期和地点。",
+      "promptTemplate": "把下面的校对稿改成适合校园广播的短句，保留时间、地点和注意事项，不添加新安排。稿子：〔文字〕。随后用我选择的通用合成音色朗读，不模仿某个真实人物。",
+      "artifactAndChecks": "校对稿与音频；①能说明两次转换方向；②关键信息和读音准确；③音频能实际播放。工具需分别支持识别、合成；缺少其中一项时不能以浏览器朗读冒充完整模型流程。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        11
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-08",
+      "number": 8,
+      "track": "earth",
+      "module": "学习、生活与声音",
+      "title": "给校园广播做一段片头音乐",
+      "goals": [
+        "认识文字生成音乐",
+        "描述节奏与情绪",
+        "选择适合用途的音频"
+      ],
+      "conceptQuestion": "怎样描述一段适合广播使用的音乐？",
+      "narration": "音乐生成工具能根据文字条件生成声音。描述“轻快、没有歌词、适合开场”，是在约束作品的用途；生成结果仍可能太吵、太长或不合适。声音听起来相似，也不能据此认定可以随意使用别人的作品。",
+      "diagramAndExperiment": "“用途与声音条件→音乐生成→试听选择”。听两段来源明确的课堂片段，比较节奏、音量和是否抢过人声；把选择与广播用途联系起来。",
+      "demonstrationAndGuide": "展示可单独播放的片头及接入广播后的效果。示范写要求、试听、调整乐器或节奏、另存音频。",
+      "practiceAndUpgrade": "生成一段短片头，为它起名字并记录工具来源。创意升级为同一广播做一个安静收尾，比较两个用途。",
+      "promptTemplate": "为〔广播主题〕生成一段〔目标长度〕的片头音乐，感觉〔轻快／安静等〕，使用〔希望听到的声音〕，不要歌词，不模仿指定歌手或现成歌曲，结尾方便接人声。",
+      "artifactAndChecks": "片头音频与说明；①可播放且符合用途；②不盖住随后的人声；③记录生成工具及使用前需确认的来源要求。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        11,
+        14
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-09",
+      "number": 9,
+      "track": "earth",
+      "module": "图像表达",
+      "title": "设计家乡城市冰箱贴",
+      "goals": [
+        "认识文生图",
+        "描述物体、位置和外形",
+        "比较要求与实际画面"
+      ],
+      "conceptQuestion": "怎样把想画的东西和位置说清楚？",
+      "narration": "图像生成工具根据文字和参考条件生成画面，不是替我们从地图上拍一张照片。它可能漏掉景物、放错位置，也可能把字写错。重要景物要看图核对，城市名可以最后手动加。",
+      "diagramAndExperiment": "“外形＋三个景物＋位置关系→生成图→逐项核对”。把三个景物拖入冰箱贴草图，再比较一张满足条件与一张漏项的教学样图。",
+      "demonstrationAndGuide": "沿用已认可的城市冰箱贴画风。示范提供公共景物参考，先画不带文字的图，再排准确城市名。",
+      "practiceAndUpgrade": "选择城市、外形和三处公共景物，制作设计图。创意升级保留一处地标，添加一个未来设施，并在图外标注“想象设计”；合并原未来冰箱贴课。",
+      "promptTemplate": "帮我画一枚〔城市〕冰箱贴，外形像〔形状〕。里面有〔三处公共景物〕，分别放在〔位置〕，都要看清。使用〔画风〕，画面中不写文字，我会最后自己加城市名。",
+      "artifactAndChecks": "冰箱贴设计图；①三处景物与位置对应；②文字由人核对；③真实地标与想象设施有区分。",
+      "reusableLegacySources": [
+        "earth-05",
+        "earth-06"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        11,
+        14
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-10",
+      "number": 10,
+      "track": "earth",
+      "module": "图像表达",
+      "title": "把《春晓》画成四格绘本",
+      "goals": [
+        "理解分镜",
+        "把四句诗变成有顺序的画面",
+        "保持角色与时间关系"
+      ],
+      "conceptQuestion": "四幅画怎样讲清清晨和昨夜的不同？",
+      "narration": "分镜把要表达的内容分成几幅画，每格承担不同信息。《春晓》从清晨写到对昨夜风雨的回想，再想到落花；第三格是回忆，不能让人误以为清晨正在发生同一场风雨。参考图帮助保持角色，但仍要检查。",
+      "diagramAndExperiment": "显示“醒来—闻鸟—回想昨夜—看落花”的画格与时间线。讲解之后，拖动四格排序，并给第三格加回忆提示。",
+      "demonstrationAndGuide": "沿用四幅独立《春晓》插画和真实缩略图。示范确定同一个蓝衣小诗人，每次只制作当前一格，最后加入准确原诗。",
+      "practiceAndUpgrade": "逐格制作四句诗的画面，统一角色。创意升级为回忆格选择边框或画面提示，不另增加一首古诗重复流程。",
+      "promptTemplate": "这是《春晓》的第〔几〕格，对应“〔原诗句〕”。只画〔这个画格的动作与景物〕。人物沿用〔参考角色〕，画风保持一致。〔若为第三格，说明这是回忆昨夜风雨〕。只生成这一幅画，不拼四格，不写诗句。",
+      "artifactAndChecks": "四格绘本；①四句诗各有对应画格；②人物与画风连贯；③第三格回忆和清晨分得清。古诗采用孟浩然《春晓》，原诗由人准确排入。",
+      "reusableLegacySources": [
+        "earth-07",
+        "earth-08"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        11,
+        15
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-11",
+      "number": 11,
+      "track": "earth",
+      "module": "图像表达",
+      "title": "给团团做四种表情",
+      "goals": [
+        "认识参考图的作用",
+        "分清固定特征与可变动作",
+        "做出可辨认的情绪"
+      ],
+      "conceptQuestion": "怎样改变表情，还能看出是同一个团团？",
+      "narration": "参考图用来告诉工具“这个角色是谁”。制作表情时，要变的是脸和动作，需要保留的是团团的发型、橙色上衣与蓝色背带裤。给了参考也不保证完全相同，要把图放在一起比较。",
+      "diagramAndExperiment": "角色卡分为“保留”和“改变”两栏；把衣服、发型、笑脸、抬手等特征放入对应栏，再指出一张错误变装图的问题。",
+      "demonstrationAndGuide": "四张可独立放大的表情。示范上传团团参考，只改变开心、困惑、自豪、困倦之一，不同时增加多个新设定。",
+      "practiceAndUpgrade": "制作四张表情贴纸，检查同一人物。创意升级为一张配上“我来帮忙”等交流用语，文字在图外排版。",
+      "promptTemplate": "参考这张团团图片，保留黑色短发、橙色上衣、蓝色背带裤，画出〔心情〕的表情和〔身体动作〕。背景简单，不加入其他角色，不在图里写字。",
+      "artifactAndChecks": "四张表情贴纸；①四种情绪看得出区别；②固定特征没有漂移；③能指出哪项要求保留、哪项要求改变。",
+      "reusableLegacySources": [
+        "earth-09"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        14
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-12",
+      "number": 12,
+      "track": "earth",
+      "module": "图像表达",
+      "title": "给环保小发明做一张海报",
+      "goals": [
+        "从使用需要提出设计",
+        "区分概念图与真实产品",
+        "让图与文字各负其责"
+      ],
+      "conceptQuestion": "AI画出了发明，就代表发明已经实现了吗？",
+      "narration": "AI能帮忙画出一个发明的样子，但画出来不代表已经制造成功。设计要先说明帮助谁、解决什么问题、怎样使用。海报的图片展示外观，短文字解释用途，不能编造效果数据。",
+      "diagramAndExperiment": "“遇到的问题→想出的功能→外观设计→用途说明”。比较只画得漂亮的背包和能看清三个工具位置的背包，找出后者为何更容易理解。",
+      "demonstrationAndGuide": "沿用神奇背包素材作为概念设计示例。示范选择一个校园环保问题，画清装置，手动加入标题与用途。",
+      "practiceAndUpgrade": "设计一个帮助节水、分类或减少浪费的小发明。创意升级为同学准备一张简短使用图卡。",
+      "promptTemplate": "我想帮助〔使用者〕解决〔具体问题〕。请把〔发明想法〕画成一张概念设计图，让人看清〔外观和操作位置〕，保留标题空位，不写文字。不要写已经量产或未经验证的效果；用途说明由我最后加上。",
+      "artifactAndChecks": "发明海报；①图中能看见关键功能位置；②用途与问题有关；③明确标注概念设计，不把图当作已实现的产品。",
+      "reusableLegacySources": [
+        "earth-10"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        14
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-13",
+      "number": 13,
+      "track": "earth",
+      "module": "交互作品",
+      "title": "做一个班级活动转盘",
+      "goals": [
+        "区分AI生成程序与程序执行规则",
+        "说明随机选择",
+        "实际核对结果"
+      ],
+      "conceptQuestion": "是AI在每次决定转盘结果，还是程序按规则运行？",
+      "narration": "AI可以根据要求帮我们写程序；转盘做好以后，是程序按规则运行，不是每转一次都由AI重新作决定。随机允许连续抽到同一项，几次结果不平均，也不能直接说明程序坏了。",
+      "diagramAndExperiment": "并排显示“要求→AI生成程序”和“点击→程序转动→停止结果”。用六张选项卡演示允许重复的独立选择，固定指针与结果文字连线。",
+      "demonstrationAndGuide": "沿用完整转盘。示范输入六个课堂活动，开始、停止、核对，再用文字要求修改一项内容。",
+      "practiceAndUpgrade": "制作六格活动转盘。创意升级可选“一轮不重复”，但必须增加已抽记录和本轮结束，不能只改提示文字。",
+      "promptTemplate": "做一个六格班级活动转盘，选项是〔六项活动〕。固定指针，点开始后转动并停下，结果文字与指针所在扇区一致。每次允许重复选择，能再次转动。给我能试玩的预览，修改通过文字提出。",
+      "artifactAndChecks": "可运行转盘；①六项是自己选择的；②指针与结果一致；③能说清AI在制作阶段做了什么、程序运行时做了什么。",
+      "reusableLegacySources": [
+        "earth-13"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-14",
+      "number": 14,
+      "track": "earth",
+      "module": "交互作品",
+      "title": "做一张能操作的分数图卡",
+      "goals": [
+        "把学习要求说成可交互规则",
+        "用图核对数学表达",
+        "检查边界情况"
+      ],
+      "conceptQuestion": "互动图卡能动，就代表数学内容正确吗？",
+      "narration": "AI能把文字要求变成互动学习工具，但程序能动不代表数学一定正确。分数图中的整体要一样大，各份要等分；比较时需要对照具体例子，而不是只看颜色面积好不好看。",
+      "diagramAndExperiment": "“规则说明→AI做图卡→操作→用已知例子验证”。先展示同样大的纸条，比较二分之一与四分之二，再看一个没有等分的反例。",
+      "demonstrationAndGuide": "展示可选分母、点击涂色、显示分数的图卡。老师示范要求两条纸条整体相同，再用1/2与2/4、1/4与3/4核对。",
+      "practiceAndUpgrade": "做一张分母为2、4、8的互动图卡，能涂色、清空和比较。创意升级加入“找出一样大”的小挑战，题目和答案由教师核对。",
+      "promptTemplate": "做一张分数互动图卡，有两条同样长的纸条。每条可选择等分成2、4或8份，点击小格涂色，显示涂了几份和对应分数。可以清空；比较时保持整体一样大。请给能操作的预览，我会用1/2和2/4等例子检查。",
+      "artifactAndChecks": "互动分数图卡；①整体和分格正确；②涂色数与分数对应；③已知相等和不等的例子都能检验。教学内容须与学生已学分数知识相配。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        15
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-15",
+      "number": 15,
+      "track": "earth",
+      "module": "交互作品",
+      "title": "做一个班级任务小管家",
+      "goals": [
+        "认识程序状态",
+        "描述操作后的变化",
+        "验证保存与恢复"
+      ],
+      "conceptQuestion": "勾选完成后，任务的什么发生了变化？",
+      "narration": "任务清单需要记住“做什么、有没有完成”。点击勾选会改变这一项的状态；刷新后是否还在，要看程序有没有保存。它是按规则管理信息的工具，不代表它会替人判断任务真的做完了。",
+      "diagramAndExperiment": "一张任务卡在“待完成→已完成→恢复待完成”间变化；另显示“当前页面状态”和“本设备保存”两个位置。学生先解释勾选，再观察刷新。",
+      "demonstrationAndGuide": "能添加、改名、勾选、筛选和恢复的清单。老师示范提出操作要求，关闭再打开检查记录。",
+      "practiceAndUpgrade": "用虚构昵称或班级公共事务制作三项任务。创意升级显示“还剩几项”，不把提醒、联网协作等未实现功能写成已支持。",
+      "promptTemplate": "做一个班级任务清单，能添加任务、改文字、勾选完成、恢复未完成，并切换查看全部或未完成。显示剩余数量，在当前设备保存，刷新后还在。删除前让我确认，不需要账号或联网共享。",
+      "artifactAndChecks": "任务小管家；①不同任务状态独立；②数量与筛选正确；③重新打开能恢复，且不声称已跨设备同步。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-16",
+      "number": 16,
+      "track": "earth",
+      "module": "交互作品",
+      "title": "做一场森林基地保卫战",
+      "goals": [
+        "认识事件与自动规则",
+        "把塔的能力说清楚",
+        "观察实际弹道与胜负"
+      ],
+      "conceptQuestion": "塔怎样从发现怪物到真正命中怪物？",
+      "narration": "游戏里的自动攻击可以由程序规则完成，不需要每座塔都装一个会学习的AI。怪物进入范围、塔发射、子弹命中、血量减少，是有先后关系的事件。画面有效果，还要看规则有没有真的发生。",
+      "diagramAndExperiment": "依次亮起“进入范围→发射→飞行→命中→掉血”。先解释链条，再暂停与继续一颗在途子弹，比较普通攻击、减速和范围攻击。",
+      "demonstrationAndGuide": "沿用已认可的完整塔防，包括飞行子弹、命中、击败碎片、金币、升级、六波与重开。老师示范建塔位置对射程的影响。",
+      "practiceAndUpgrade": "选择塔与位置，试玩并通过提示词改变一项开局条件。创意升级比较两种布置的效果，不要求计算伤害公式或修改代码。",
+      "promptTemplate": "基于这款森林基地保卫战，保留三种塔、真实子弹、金币、升级和六波挑战，把〔一个已支持的开局条件〕改成〔新要求〕。其他规则保留。给能试玩的版本，并说明你实际改变了什么；做不到的先告诉我。",
+      "artifactAndChecks": "自己的塔防版本；①看得见实际射击与命中；②修改对运行有作用；③守完或失守都有明确结局，重开恢复初始状态。",
+      "reusableLegacySources": [
+        "earth-16"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-17",
+      "number": 17,
+      "track": "mars",
+      "module": "森林探险项目",
+      "title": "定下森林探险的玩法",
+      "goals": [
+        "说清想做的游戏",
+        "分出必须先做的规则",
+        "完成可玩的第一版"
+      ],
+      "conceptQuestion": "一个游戏先要有哪些规则才能玩？",
+      "narration": "做游戏需要告诉AI玩家是谁、怎样操作、目标是什么、什么时候结束。先把这些做通，才有依据增加角色和场景。把任务拆小，是让每一步能被实际检查；不是把同一个画面换几个标题。",
+      "diagramAndExperiment": "展示整个四课项目的交付链。将“移动、收星、胜负”和“新皮肤、开场动画”等卡片放入先完成或随后增加的区域，说明没有基本规则时哪些内容无法检验。",
+      "demonstrationAndGuide": "完整森林探险可先试玩，再切换到本课基础原型。老师示范提出规则、打开第一版，依次检查移动、收星和结束。",
+      "practiceAndUpgrade": "选择游戏名与目标规则，做出基本版。创意升级只添加一个确实能运行的规则；不在本课同时完成角色、全部关卡和最终发布。",
+      "promptTemplate": "先做《〔游戏名〕》的可玩基本版。玩家用箭头移动，收集五颗星，有三颗心和倒计时；收齐后走到星门获胜，失败可以重来。先使用简单角色与场景，给能试玩的预览。之后我会分次增加角色、关卡和测试要求。",
+      "artifactAndChecks": "玩法卡和原型；①操作、目标、结束能说清；②这些规则实际生效；③能说明下一课准备增加什么，而不是把占位图当作已完成。",
+      "reusableLegacySources": [
+        "mars-17"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-18",
+      "number": 18,
+      "track": "mars",
+      "module": "森林探险项目",
+      "title": "给探险设计两位主角",
+      "goals": [
+        "把外观与能力分开说明",
+        "让两位角色有真实差别",
+        "比较实际体验"
+      ],
+      "conceptQuestion": "换角色图片和换角色能力有什么不同？",
+      "narration": "一张角色图只决定看到的样子，速度、生命等由程序规则决定。给小飞鸟换图片，不会自然让它飞得更快。要求需要同时说明图像和能力，并用两次试玩核对。",
+      "diagramAndExperiment": "角色卡分为“外观素材”和“运行能力”。将相同图片配上两组不同速度，再将不同图片配上同一能力，观察外观变化与规则变化不是一回事。",
+      "demonstrationAndGuide": "展示团团与小飞鸟的独立图和角色选择入口。老师示范带入17课版本，让AI增加一个真实角色差异。",
+      "practiceAndUpgrade": "确定两张角色卡，试玩速度与心数。创意升级调整两者的优缺点，使选择各有理由，不只把所有优势放给一位角色。",
+      "promptTemplate": "在我上一版森林探险中加入两位可选主角：团团使用〔参考图〕，能力是〔心数与速度〕；小飞鸟使用〔参考图〕，能力是〔心数与速度〕。把选择放在开局前，选择后真正改变能力。原来的收星和胜负规则保留。",
+      "artifactAndChecks": "双角色版本与角色卡；①形象和说明一致；②两次试玩能观察到能力差别；③角色切换和重开不会混用上一局状态。",
+      "reusableLegacySources": [
+        "mars-18"
+      ],
+      "usesNewLessonNumbers": [
+        17
+      ],
+      "referenceBPagesForAdaptedIdeas": [
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-19",
+      "number": 19,
+      "track": "mars",
+      "module": "森林探险项目",
+      "title": "画出能走通的森林关卡",
+      "goals": [
+        "区分背景与障碍",
+        "安排可达路线",
+        "把视觉场景与实际碰撞对齐"
+      ],
+      "conceptQuestion": "画面上的障碍和实际不能走的地方怎样对应？",
+      "narration": "游戏背景负责营造环境，障碍规则决定哪里不能走。看起来像石头的东西如果能穿过，会让玩家困惑；好看的地图如果没有通路，也无法完成任务。场景图和程序需要对应起来。",
+      "diagramAndExperiment": "同一关卡切换“看画面”和“看可走区域”。示范石头区域与碰撞区域重合，再让学生找一条能经过所有星星、最终到星门的路线。",
+      "demonstrationAndGuide": "沿用昼夜森林、石头和星门。老师先展示路线草图，再让AI放入场景与碰撞，分别用两位角色走一遍。",
+      "practiceAndUpgrade": "安排入口、石头、星星与星门，保留可走路线。创意升级切换月光场景，检查颜色改变后目标与障碍是否仍清楚。",
+      "promptTemplate": "根据这张关卡草图〔图片或位置说明〕调整森林探险。明确哪些是背景、哪些石头不能穿过；五颗星和星门都要能走到，不要把装饰放成误导玩家的障碍。保留两位角色的能力，完成后给能走通的版本。",
+      "artifactAndChecks": "森林关卡；①石头与碰撞对应；②五颗星和星门可达；③昼夜画面中角色、目标和危险能分辨。",
+      "reusableLegacySources": [
+        "mars-19"
+      ],
+      "usesNewLessonNumbers": [
+        17,
+        18
+      ],
+      "referenceBPagesForAdaptedIdeas": [
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-20",
+      "number": 20,
+      "track": "mars",
+      "module": "森林探险项目",
+      "title": "请同学试玩并改好游戏",
+      "goals": [
+        "用实际操作报告问题",
+        "复查修改是否有效",
+        "交付同学能打开的游戏"
+      ],
+      "conceptQuestion": "怎样把实际遇到的问题说给AI听？",
+      "narration": "测试是按一种操作看看实际发生了什么。告诉AI“游戏不好玩”很难改；说明“我怎样操作、应该出现什么、实际出现什么”，才便于定位。修好后还要重试，也要看其他规则有没有受到影响。",
+      "diagramAndExperiment": "“操作→期待→实际→修改→重新测试”。对比一条模糊评价和一条带复现步骤的记录，把后者的操作、期待与实际用不同颜色标出。",
+      "demonstrationAndGuide": "使用已经通过课堂验证的故障对照样例讲解，不故意破坏学生正常作品。示范重开、收星、失败、大王出现与最终获胜。",
+      "practiceAndUpgrade": "请同学试玩，记录一个真实问题或一条具体体验建议；没有故障时可以说明哪些已通过，不强迫编造错误。创意升级改善一处操作提示并让同伴再次尝试。",
+      "promptTemplate": "我在〔版本〕中这样操作：〔步骤〕。我希望出现〔期待〕，实际却是〔观察〕。请处理这个问题，保留〔已正常的规则〕。改完说明影响范围，给可试玩版本，我会按同样步骤重试。",
+      "artifactAndChecks": "独立游戏文件与测试记录；①收星、大王、星门和重开正常；②记录与实际观察一致；③下载文件能独立打开。网上公开发布另由老师处理，本课不能把下载文件描述成已经上线。",
+      "reusableLegacySources": [
+        "mars-20"
+      ],
+      "usesNewLessonNumbers": [
+        17,
+        18,
+        19
+      ],
+      "referenceBPagesForAdaptedIdeas": [
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-21",
+      "number": 21,
+      "track": "mars",
+      "module": "资料、数据与助手",
+      "title": "给校园展览做问答助手",
+      "goals": [
+        "认识给定资料库",
+        "区分找资料与组织回答",
+        "让助手在资料不足时停下来"
+      ],
+      "conceptQuestion": "助手怎样根据资料回答，找不到资料时怎么办？",
+      "narration": "资料问答助手先从给定材料中找相关内容，再组织回答。把资料放进助手，不等于重新训练了基础模型，也不保证每次都找对。回答要指向资料，找不到的事情就说明不知道。",
+      "diagramAndExperiment": "“问题→查找资料片段→结合片段回答→查看出处”。准备三张展品资料卡，分别询问资料中有、相互冲突、完全没提的内容；先解释查找过程，再操作。",
+      "demonstrationAndGuide": "可回看资料的展览助手。老师示范放入经核对的资料，设置回答范围，问一个已知问题和一个资料外问题。",
+      "practiceAndUpgrade": "为三件课堂展品准备资料并搭建助手。创意升级增加一条“资料冲突时先列出冲突”的约定。未接入真实资料检索与模型前，只能称课堂流程演示。",
+      "promptTemplate": "你是这三件展品的问答助手，只根据我提供的资料回答。先找相关原句，再用学生听得懂的话说明，并指出资料名称。资料没说就说没说；资料冲突时列出冲突，请老师确认。资料：〔已核对材料〕。",
+      "artifactAndChecks": "展览问答助手；①回答能回到资料；②资料外问题不编答案；③更新资料后测试新问题，不能只证明固定三问能用。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        15,
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-22",
+      "number": 22,
+      "track": "mars",
+      "module": "资料、数据与助手",
+      "title": "把班级节水记录变成图表",
+      "goals": [
+        "认识数据与结论的关系",
+        "整理缺失和单位",
+        "核对图表与数字"
+      ],
+      "conceptQuestion": "图表和结论怎样回到原始数据检查？",
+      "narration": "AI能帮助整理表格、提出比较角度，但记录里没量到的数字不能自己补。图表的单位和刻度会影响我们怎样理解变化。计算和绘图应能按原数据复查，不能只相信一段看起来合理的结论。",
+      "diagramAndExperiment": "“记录→检查数据→计算与画图→结论”。用教师提供的模拟用水记录，标出漏填、单位不一致和异常值；同一组数换两种刻度，讨论图形印象为何不同。",
+      "demonstrationAndGuide": "数据表、可核对的柱状图与两句有限结论。示范说明单位，保留原表，逐项核对图表读数，不把相关变化直接说成因果。",
+      "practiceAndUpgrade": "用一周模拟记录画图，提出一条与数据相符的节水建议。创意升级比较两组条件一致的记录，说明仍需要哪些信息。",
+      "promptTemplate": "根据这份课堂用水记录〔表格〕，先检查单位、漏填和异常。不要编缺失值。按原数据制作〔图表类型〕，给清楚标题与单位，说明哪些结论有数字支持、哪些还不能判断。我会逐项核对。",
+      "artifactAndChecks": "节水图表报告；①原数据可回看；②单位、读数、比较正确；③建议有依据，没有把模拟记录说成真实校园测量。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        12,
+        15
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-23",
+      "number": 23,
+      "track": "mars",
+      "module": "资料、数据与助手",
+      "title": "给班级图书角设计推荐员",
+      "goals": [
+        "认识推荐条件与排序",
+        "说明推荐理由",
+        "发现单一偏好可能遗漏内容"
+      ],
+      "conceptQuestion": "换一个推荐条件，为什么选出的书会改变？",
+      "narration": "推荐需要知道有哪些书、读者想看什么，以及怎样比较。规则式筛选和从行为数据学习的推荐系统不是同一种实现。本课使用书目与明确条件做推荐，体验条件怎样改变结果，不宣称已经训练出推荐模型。",
+      "diagramAndExperiment": "“书目与需求→按条件筛选和比较→推荐与理由”。使用虚构书目卡，比较只选热门和兼顾主题、难度、多样性的结果；说明哪条条件导致了变化。",
+      "demonstrationAndGuide": "可回到书目依据的推荐卡。老师示范描述读者需要，核查书名、主题与推荐理由，禁止编出不存在的书。",
+      "practiceAndUpgrade": "为一个虚构读者推荐三本书，至少说明一项取舍。创意升级照顾“希望试一种新主题”的读者，避免三本过于相似。",
+      "promptTemplate": "只从这份课堂书目〔材料〕中，为〔虚构读者需要〕推荐三本书。按〔主题、难度等条件〕选择，逐本引用书目中的理由；不要只按热门排序，至少给一本符合需求但主题不同的选择。条件无法满足时说明缺少什么。",
+      "artifactAndChecks": "图书推荐方案；①三本都在书目里；②理由与条件对应；③改变一个条件后能解释推荐为何变化，不把建议当唯一正确答案。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        14
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-24",
+      "number": 24,
+      "track": "mars",
+      "module": "资料、数据与助手",
+      "title": "让AI整理一份校园观察日报",
+      "goals": [
+        "认识工作流",
+        "看清前后步骤怎样传递信息",
+        "安排必须由人确认的地方"
+      ],
+      "conceptQuestion": "前一步不确定的信息，怎样避免传成确定结论？",
+      "narration": "工作流把一项任务分成能衔接的步骤：接收记录、提取事实、整理分类、生成日报、由人确认。前一步把猜测写成事实，后面排得再好也会出错。步骤串起来不等于每一步都已经可靠。",
+      "diagramAndExperiment": "五张步骤卡连成流程，点开每一步都能看到实际输入与输出。加入一条“图片看不清”记录，观察应进入待确认区，而非被编成确定结论。",
+      "demonstrationAndGuide": "一次完整处理文字记录、无个人信息图片和图注的日报流程。老师示范查看中间结果，确认后再生成最终稿。",
+      "practiceAndUpgrade": "整理三条校园自然观察记录，形成“观察到什么、还不确定什么、准备继续看什么”的日报。创意升级用新的一组记录复用同一流程。",
+      "promptTemplate": "把下面的校园观察材料〔文字与图片〕按顺序处理：先提取看得见或写明的事实，再分类；看不清和缺资料的项目放进待确认。等我确认后，再生成有图片位置和短说明的日报。每一步保留实际输入与输出，不补造观察结果。",
+      "artifactAndChecks": "可复用日报流程与一份日报；①中间结果可回看；②不确定内容没有变成事实；③换一组新记录仍可使用。手动接续流程可以作为初次练习；未实现自动执行时不能把按钮动画称为自动化智能体。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-25",
+      "number": 25,
+      "track": "mars",
+      "module": "完整短片项目",
+      "title": "写《团团守护小河》的剧本",
+      "goals": [
+        "认识故事因果",
+        "把想法写成可拍动作",
+        "规划完整短片"
+      ],
+      "conceptQuestion": "怎样把故事想法变成能拍出来的动作？",
+      "narration": "剧本不只是四段好听的话，要让观众看清事情怎样发生、角色做了什么、结果怎样改变。AI能帮助提出情节，但故事中的选择由我们决定。描述可见动作，后续才知道要生成什么镜头。",
+      "diagramAndExperiment": "先展示四课制作链，再讲“发现问题→找伙伴→行动→结果”的因果图。给一段只有口号没有动作的故事，添加具体动作后比较能否画出镜头。",
+      "demonstrationAndGuide": "短片完整成片可先看，随后展示对应四段剧本。老师示范指定人物、问题与结局，把“大家爱护环境”改成能拍出的动作。",
+      "practiceAndUpgrade": "为同一小河故事决定伙伴与结尾，完成四段动作和短旁白。创意升级改变讲述角度，例如让瓶子自述，但保持行动因果完整。",
+      "promptTemplate": "为《团团守护小河》写四段短片剧本。人物是〔角色〕，问题是〔河边的具体情况〕，最后〔结局〕。每段分别写看得见的动作和一句短旁白，前后有因果，不用口号代替动作。先给剧本，我确认后再做画面。",
+      "artifactAndChecks": "四段剧本；①有开始、行动和结果；②每段能说出要拍什么；③角色和物件前后接得上。",
+      "reusableLegacySources": [
+        "mars-25"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        15
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-26",
+      "number": 26,
+      "track": "mars",
+      "module": "完整短片项目",
+      "title": "定角色、场景和四格分镜",
+      "goals": [
+        "认识设定图与分镜的分工",
+        "用远近与动作表达重点",
+        "保持连续性"
+      ],
+      "conceptQuestion": "角色设定图和故事分镜各有什么用？",
+      "narration": "设定图告诉工具角色和地点长什么样，分镜告诉每个镜头看什么。角色图不等于故事镜头；四格都画同一个全景，也不一定能看清捡起瓶子的动作。要选与信息相配的远近画面。",
+      "diagramAndExperiment": "“剧本→角色与场景约定→四格分镜”。同一动作比较远景和近景，选出更能看清手与瓶子的画面，再检查石桥和树的位置是否连贯。",
+      "demonstrationAndGuide": "沿用角色、固定河岸与四个独立画格。老师从25课实际剧本带入内容，示范只制作当前一格。",
+      "practiceAndUpgrade": "完成两张设定图和四格分镜。创意升级调整一个镜头的远近，以便讲清行动，不用增加复杂镜头术语。",
+      "promptTemplate": "根据我确认的四段剧本〔粘贴〕，先固定〔角色特征〕与〔河岸特征〕。现在只画第〔几〕格：〔主要动作〕，用〔远一点／近一点〕的画面看清〔重点〕。保留同一个瓶子和场景关系，不把说明文字画进图里。",
+      "artifactAndChecks": "六格设定与分镜板；①四格对应剧本；②人物、瓶子和地点连贯；③关键动作能看清。学生自行改过的剧本和图片不得被默认样例覆盖。",
+      "reusableLegacySources": [
+        "mars-26"
+      ],
+      "usesNewLessonNumbers": [
+        25
+      ],
+      "referenceBPagesForAdaptedIdeas": [
+        15
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-27",
+      "number": 27,
+      "track": "mars",
+      "module": "完整短片项目",
+      "title": "把分镜变成四段视频",
+      "goals": [
+        "认识从静态画面到时间变化",
+        "给每个镜头限定动作",
+        "识别视频中的连续性错误"
+      ],
+      "conceptQuestion": "一幅画变成视频，要增加哪些时间变化？",
+      "narration": "图生视频是在参考画面的条件下生成随时间变化的内容，不是把整张图挪一下就完成动作。模型可能让手、瓶子或角色在过程中变样。一个镜头先讲一个主要动作，播放后沿时间检查。",
+      "diagramAndExperiment": "“参考帧＋动作要求→连续画面→完整播放”。将单段视频的开始、中间、结束并排看，找出瓶子是否消失；区分画面整体平移和角色真正完成动作。",
+      "demonstrationAndGuide": "四段独立视频，保持发现、求助、捡起分类、干净河岸的内容。老师示范提交参考图，写动作，播放并单独重做有问题的一段。",
+      "practiceAndUpgrade": "逐段完成四个镜头，保留可用版本与来源。创意升级在同一镜头里调整动作快慢或机位稳定性，不在一次要求中加入多个不相关变化。",
+      "promptTemplate": "用这张第〔几〕格分镜作参考，生成〔目标时长〕的视频。主要动作是〔一个动作〕，镜头〔固定／轻微移动〕。保留角色外形、同一只瓶子和河岸，其他地方〔应保持不动的内容〕。我会从头到尾检查，不合适时只重做这一段。",
+      "artifactAndChecks": "四段可播放镜头；①动作实际发生；②物件没有无故消失或变化；③镜头内容对上相应剧本。预制视频、真实生成与学生上传的来源分别说明。",
+      "reusableLegacySources": [
+        "mars-27"
+      ],
+      "usesNewLessonNumbers": [
+        25,
+        26
+      ],
+      "referenceBPagesForAdaptedIdeas": [
+        15
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-28",
+      "number": 28,
+      "track": "mars",
+      "module": "完整短片项目",
+      "title": "剪出《团团守护小河》成片",
+      "goals": [
+        "认识时间线",
+        "用剪辑安排信息",
+        "让字幕、声音与动作配合"
+      ],
+      "conceptQuestion": "四段视频怎样排成观众看得懂的故事？",
+      "narration": "生成镜头与剪成影片是两步。时间线决定先后与持续长度，字幕解释必要信息，声音帮助观众理解，但不能互相遮挡。镜头排在一起，还需要看故事有没有讲完整。",
+      "diagramAndExperiment": "画面轨、字幕轨和声音轨同步移动。先讲三者分工，再比较一个顺序混乱、字幕错位的片段与整理后的版本，学生指出具体差别。",
+      "demonstrationAndGuide": "对应前课四个镜头的成片。老师示范排序、裁掉多余部分、加入准确字幕、选择来源明确的配音或音乐，并打开导出文件。",
+      "practiceAndUpgrade": "完成一部小河短片。创意升级调整开头或结尾，让观众更容易理解；没有必要的问题不强制重生成所有镜头。",
+      "promptTemplate": "根据这四个已选镜头和旁白〔材料〕，建议一份剪辑顺序与字幕位置，讲清发现、求助、行动和结果。指出哪里可能接不上，不编造我没有的视频。配音和音乐只使用我提供或确认可用的材料，最后列出需要我播放检查的地方。",
+      "artifactAndChecks": "完整短片；①故事有完整因果与结尾；②字幕与画面对应；③导出后声音、画面、顺序都能实际播放。当前平台尚未完成音轨合并，这部分属于本次新增开发，完成前必须清楚标明支持范围。",
+      "reusableLegacySources": [
+        "mars-28"
+      ],
+      "usesNewLessonNumbers": [
+        25,
+        26,
+        27
+      ],
+      "referenceBPagesForAdaptedIdeas": [
+        15
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-29",
+      "number": 29,
+      "track": "mars",
+      "module": "判断、说明与作品展",
+      "title": "当一回AI侦探",
+      "goals": [
+        "区分依据与印象",
+        "处理支持、冲突和不足三种情况",
+        "实际检查程序声明"
+      ],
+      "conceptQuestion": "怎样用依据判断，而不是只凭看起来像真的？",
+      "narration": "说得像真的、画得像真的，都不能单独证明一件事真的发生。判断要看材料支持什么、与什么冲突、还缺什么。“程序已经做好”也要打开操作，不能只看说明。",
+      "diagramAndExperiment": "三张判断卡：“资料支持”“与资料冲突”“还不能确定”。展示一张逼真图，再补充出处或相反材料，让学生根据新依据修正判断；不教仅靠手指数量等外观特征判真假。",
+      "demonstrationAndGuide": "沿用通知核对、生成图证据边界与程序试玩三类案例。老师示范标注原句或实际操作，说明未知部分。",
+      "practiceAndUpgrade": "处理三个新的课堂模拟案例，写结论与依据。创意升级设计一道给同伴判断的题，必须同时准备材料与答案依据；原挑战卡课合并到这里。",
+      "promptTemplate": "根据我提供的资料〔材料〕，检查这条说法〔说法〕。分别指出支持它的依据、冲突和还缺的信息。没有足够依据就说不能确定，不用“看起来像”代替证据。",
+      "artifactAndChecks": "侦探报告；①每项结论有对应材料或操作；②资料不足时不武断判断；③新增依据后允许修改结论。",
+      "reusableLegacySources": [
+        "mars-29",
+        "mars-30"
+      ],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        14,
+        17
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-30",
+      "number": 30,
+      "track": "mars",
+      "module": "判断、说明与作品展",
+      "title": "给AI作品办一张说明卡",
+      "goals": [
+        "认识作品中的材料来源",
+        "判断哪些内容需要同意",
+        "说明人的创作与责任"
+      ],
+      "conceptQuestion": "作品里的材料从哪里来，需要由谁确认？",
+      "narration": "做一件AI作品会用到自己、同伴、工具和其他来源的材料。把照片或录音交给工具前，需要考虑有没有个人信息、是否得到同意；生成作品也要说明自己做了哪些选择。不能因为AI做了处理，就把责任全部推给AI。",
+      "diagramAndExperiment": "“材料从哪里来→能否用于这次任务→怎样处理→怎样说明”。用三种课堂情境练习：自己的绘画、未经同意的同学照片、来源不清的音乐；给出替换或询问的具体做法，不作一刀切法律结论。",
+      "demonstrationAndGuide": "一张随作品保存的说明卡，写明原材料、AI工具、自己的贡献和未验证部分。老师示范用无身份信息的示例替换私人照片。",
+      "practiceAndUpgrade": "为一件已有作品整理说明卡，处理一项不适合直接使用的材料。创意升级提出同伴参观时可理解的简短说明。",
+      "promptTemplate": "帮我把这件作品的实际制作记录〔工具、材料来源、我的选择〕整理成简短说明卡。只写记录里有的内容；来源或同意情况不明确就列为待确认，不替我编授权，也不要把AI生成写成我亲手绘制。",
+      "artifactAndChecks": "作品说明卡；①来源与制作方式真实；②不公开家庭住址、个人联系方式等不必要信息；③需要询问或替换的材料有实际处理决定。具体对外使用要求由老师结合材料来源确认。",
+      "reusableLegacySources": [],
+      "usesNewLessonNumbers": [],
+      "referenceBPagesForAdaptedIdeas": [
+        14,
+        17
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-31",
+      "number": 31,
+      "track": "mars",
+      "module": "判断、说明与作品展",
+      "title": "制作互动学习纪念册",
+      "goals": [
+        "组合不同类型的作品",
+        "理解资源与入口的关系",
+        "保存能够重新打开的成品"
+      ],
+      "conceptQuestion": "页面有入口，就代表实际作品已经放进去了吗？",
+      "narration": "一本互动册可以把文字、图像、声音、视频和程序连在一起。页面上写着“视频”不代表视频文件已经放进来；按钮有了，也不代表点开有内容。资源和入口都要实际对应。",
+      "diagramAndExperiment": "“作品目录→实际资源→可用入口”。先解释文件与入口的关系，再检查一份缺失视频或错误链接的教学册子，区分空占位、截图和可运行内容。",
+      "demonstrationAndGuide": "沿用可翻页、放大、播放和试玩的纪念册。老师示范选择已有作品，填写真实介绍，下载后重新打开。",
+      "practiceAndUpgrade": "选择4—6件年度作品，至少有一份文字、一件图像、一段5—10秒可播放视频和一个可试玩程序；音频可另加入。创意升级用自己的分类组织页面，而不是重新生成全部内容。",
+      "promptTemplate": "用我提供的这些真实作品〔清单与文件〕制作互动纪念册。需要翻页、图片放大、视频播放和程序入口，每个入口对应实际资源。缺文件时明确提示，不用封面或截图假装能播放。作品介绍只根据我的记录写。",
+      "artifactAndChecks": "互动纪念册；①四类必备内容齐全；②每个入口实际可用；③下载后资源仍能打开，来源与自己的选择可回看。",
+      "reusableLegacySources": [
+        "mars-31"
+      ],
+      "usesNewLessonNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "referenceBPagesForAdaptedIdeas": [
+        15,
+        18
+      ],
+      "implementationStatus": "design-only"
+    },
+    {
+      "designKey": "next-32",
+      "number": 32,
+      "track": "mars",
+      "module": "判断、说明与作品展",
+      "title": "办一场能参观的AI作品展",
+      "goals": [
+        "面向观众组织作品",
+        "通过同伴体验发现问题",
+        "讲清自己的创作与AI边界"
+      ],
+      "conceptQuestion": "第一次来的同伴，能不能顺利找到和使用作品？",
+      "narration": "作品展需要让第一次来的人知道从哪里进入、怎样浏览、如何返回。设计者知道入口在哪里，观众不一定知道。请别人实际参观，再根据观察修改，比只问“好不好看”更有帮助。",
+      "diagramAndExperiment": "展示观众路线“进入→选择作品→阅读或试玩→返回”。先解释观众与制作者的信息差，再让同伴按指定目标找作品，记录在哪一步犹豫。",
+      "demonstrationAndGuide": "沿用作品星球或地图，用明确入口和返回路径展示完整参观过程。老师示范把“很酷”改成一个可操作建议，如“返回按钮看不见”。",
+      "practiceAndUpgrade": "将纪念册组织成主题展，安排入口、展品和说明，请同伴完成一次参观。创意升级选择地图、星球或校园主题，改善一处实际体验。",
+      "promptTemplate": "把我的互动纪念册改成〔展览主题〕作品展，沿用实际图文、视频与程序。让第一次来的观众能找到作品、打开观看或试玩，再返回目录。根据这条真实参观记录〔观察〕改一处体验，不丢失原内容和来源说明。",
+      "artifactAndChecks": "可探索作品展与简短讲解；①同伴能完成指定参观任务；②能说清一件自己决定的事和AI帮助的事；③解释一个实际遇到的AI限制，而非背诵宣传口号。",
+      "reusableLegacySources": [
+        "mars-32"
+      ],
+      "usesNewLessonNumbers": [
+        31
+      ],
+      "referenceBPagesForAdaptedIdeas": [
+        15,
+        18
+      ],
+      "implementationStatus": "design-only"
+    }
+  ]
+}

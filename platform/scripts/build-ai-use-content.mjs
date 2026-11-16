@@ -26,6 +26,12 @@ for(const [id,c] of Object.entries(aiUseCourses)){
   bodies[3]=c.kind==='image'?'填写本课选择，把选择带入标准提示词；使用本课参考图或上传自己的图片，逐张配文字，查看实际排版。图片可放大，来源分别标注。修改提示词不会自动生成或修改图片；自由创作待AI接口接入。保留喜欢的版本，按需要换图或调整排版。':'打开实际游戏，按开始试玩。用文字提出本页支持的修改，再比较新旧版本。自由要求会保留并说明暂不能执行，不冒充AI已经生成。代码默认收起，孩子直接看效果。';
   bodies[4]=c.kind==='image'?'对照本课三项目标检查实际图文作品，勾选核对过的内容后直接保存。不要求补写心得。作品集可直接打开完整作品、下载离线HTML、下载单张图片与含原图的编辑备份。':'试玩当前版本，对照本课三条规则检查，再保存可运行程序。作品集可继续试玩，下载离线游戏和编辑备份；后续修改草稿不会改变已经保存的版本。';
  }
+ if(c.globalNumber>=17&&c.globalNumber<=20){
+  bodies[3]='打开完整游戏，按本课目标试玩。第17课保存玩法卡，第18课比较两位主角，第19课试走路线和切换场景，第20课检查纸箱大王、星门与重开。项目设计卡自动带入前课内容；学生已经填写的本课记录不覆盖。修改区只执行页面给出的本地示例要求，自由玩法要求留待真实AI接入。';
+  bodies[4]='按本课三项要求检查实际游戏。点击“收进本课作品”会同时保存独立游戏和项目设计卡。下载后重新打开确认；正式公开发布由教师组织。';
+ }
+ if(c.globalNumber===26)bodies[3]='打开“第25课的剧本”，带入四段文字。未修改的分镜说明可沿用剧本，学生已经改过的说明、图稿和来源保留。先确定角色和固定河岸，再完成四格分镜；可放入自己的图或本课样例。';
+ if(c.globalNumber===27)bodies[3]='打开“第26课的角色、场景与分镜”，对照实际参考图逐镜制作。四段依次为发现瓶子4秒、找伙伴4秒、捡起并分类8秒、干净的小河4秒。前课旁白可带入未修改的字幕，已有视频和自改字幕保留。第三镜头要拍清捡起和放进分类箱的完整过程。';
  const text=`## ${label}｜${c.type}：${c.title}\n\n板块：${c.group}\n\n成果：${c.outcome}\n\n${aiUsePages.map((p,i)=>`### ${p}\n\n${bodies[i]}`).join('\n\n')}\n\n### 标准提示词\n\n${c.prompt}\n\n### 继续提出要求\n\n${c.follow}\n\n${c.sourceExtras?'### 本课资料\n\n'+c.sourceExtras+'\n\n':''}教师提示：${c.projectStep?'本课是连续项目第'+c.projectStep+'步，保留前一步作品与学生自己的选择。':c.group==='独立小游戏'?'本课独立完成一款可试玩小游戏，不依赖上一课代码。':'当堂完成本课作品。'}真实工具待接入，预置素材和本地程序均说明来源。`;
  content[id]={theme:c.title,title:c.title,task:c.task,label,skills:c.skills,outcome:c.outcome,pages:aiUsePages.map((name,i)=>({name,body:bodies[i]})),shortPrompt:c.prompt,prompt:c.prompt,continuation:['继续提出要求',c.follow],repairPrompt:c.follow,sourceExtras:c.sourceExtras||'',steps:c.guide.map((body,i)=>({title:['说清想法','亲自操作','检查并保存'][i],body})),toolRows:c.guide.map((body,i)=>[String(i+1),body]),checks:c.checks,standard:c.checks.join('；'),boundary:'打开实际结果，再决定采用什么或继续修改什么。',extension:'用自己的想法完成创意版本。',teacherText:text,planText:text};docs.push(text,'');
 }

@@ -1,4 +1,4 @@
-.home-route .course-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:20px;align-items:stretch}
+.home-route .course-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:20px;align-items:stretch}
 .home-route .lesson-art.annual-cover{display:block;padding:0;aspect-ratio:3/2;height:auto!important;background:#fff8e8}
 .home-course-picture{position:absolute;inset:0;overflow:hidden}
 .home-course-picture .home-cover-svg{display:block;width:100%;height:100%;overflow:hidden}

@@ -1,0 +1,100 @@
+{
+  "reference": "platform/dist/assets/brand/hero-workshop.webp",
+  "status": "completed-and-verified",
+  "scenes": [
+    {
+      "number": 3,
+      "scene": "The boy and cloud robot carefully examine a blue water bottle and a yellow umbrella on a school lost-and-found table, tablet shows matching simple silhouettes. Image observation, do not show private contact information.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-03.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-c934e301-da1e-48fd-8342-b7c30b7ac6f1.png",
+      "checked": true
+    },
+    {
+      "number": 4,
+      "scene": "The boy and cloud robot sort green leaves into three trays: a fan leaf, a rounded oval leaf and a lobed leaf. Laptop shows three small picture groups, a separate new leaf card waits beside it. Warm nature classroom, botanical observation.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-04.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-4d9ea587-4613-4d4d-b26a-6a078ba5abae.png",
+      "checked": true
+    },
+    {
+      "number": 5,
+      "scene": "The boy thinks through a school math word problem using colored blocks, robot points to a single gentle question bubble with abstract dots rather than an answer. Notebooks on desk, thoughtful expression.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-05.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-e8268bad-4dd7-4cad-a4fb-44fa65772efa.png",
+      "checked": true
+    },
+    {
+      "number": 6,
+      "scene": "The boy and robot arrange a small illustrated school map with a library, science room, garden and route cards, discussing a school visit itinerary. Bright classroom tabletop.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-06.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-f28ed60a-2501-4e27-a5dd-b9e660872cca.png",
+      "checked": true
+    },
+    {
+      "number": 7,
+      "scene": "The boy speaks into a small desktop microphone, friendly cloud robot beside him. Laptop screen shows sound waves and short abstract text lines, a school broadcast speaker nearby. Cozy school radio corner.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-07.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-0511bb81-ec80-423a-a91a-438022779a6a.png",
+      "checked": true
+    },
+    {
+      "number": 8,
+      "scene": "The boy and robot listen to a short melody with headphones near a little keyboard, visible colorful flowing music notes and soft sound waves, warm school broadcast studio.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-08.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-2c0238ea-0018-45e6-a604-a2e4dbf802e9.png",
+      "checked": true
+    },
+    {
+      "number": 14,
+      "scene": "The boy and robot compare two same-length paper fraction strips, one divided into halves with one half shaded blue, one divided into fourths with two fourths shaded blue. Tablet shows these equal areas, neat playful math learning desk.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-14.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-61a1a4ad-d546-4409-8938-c340cc6f9378.png",
+      "checked": true,
+      "finalEdit": "Change only tablet screen: remove both fraction bars and replace with a friendly blue circle smile icon on ivory. Keep boy, robot, classroom and both desk fraction strips unchanged."
+    },
+    {
+      "number": 15,
+      "scene": "The boy and robot use a tablet with three large task cards and clear checkboxes, arrange school supplies in a tidy classroom. One card checked, two unchecked. No readable text.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-15.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-dc63e22a-054d-475c-bcf8-0d95a1d85779.png",
+      "checked": true
+    },
+    {
+      "number": 21,
+      "scene": "The boy asks robot about three small science exhibition models, robot points from a tablet's question bubble to three illustrated source cards. School science exhibition, sources and answers visually connected.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-21.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-80b5880c-eabb-4dc2-a19c-31ee4a56d707.png",
+      "checked": true
+    },
+    {
+      "number": 22,
+      "scene": "The boy and robot record water-saving observations at a school sink. Clipboard has five simple blue columns, measuring jug and water drops, readable visual bar chart rather than made-up numerical text.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-22.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-f085dec9-f9cd-4d36-ab66-cc1dbfc98d71.png",
+      "checked": true
+    },
+    {
+      "number": 23,
+      "scene": "The boy and robot choose books from a cozy class library. Three clearly different book covers: nature leaves, space stars, adventures; colored interest cards on table, recommendations explained with picture symbols.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-23.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-95830750-b13b-45ea-bd43-0915b05d0e2f.png",
+      "checked": true
+    },
+    {
+      "number": 24,
+      "scene": "The boy and robot organize school nature observation photos into a simple illustrated report on a laptop. Left to right on desk: three observation cards, sorted trays, a neat report page, subtle arrow markers. Do not draw complex UI text.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-24.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-ce42b6d2-f811-441a-b8ef-95c6e19cdf50.png",
+      "checked": true
+    },
+    {
+      "number": 30,
+      "scene": "The boy and robot prepare an honest creator credit card next to a painting, microphone and camera, with a small shield and checkmark, source notes represented by simple lines, respectful creative classroom. No police imagery.",
+      "asset": "platform/dist/assets/brand/covers-v2/course-30.webp",
+      "source": "C:/Users/ybbuu/.codex/generated_images/01a0d14a-53bf-7de3-9753-f5ee5c83b71a/exec-419ede8d-cc8b-48b6-82d3-97ee35f897b4.png",
+      "checked": true
+    }
+  ],
+  "mode": "built-in ImageGen",
+  "commonPrompt": "Use case: illustration-story. Landscape 3:2 course cover. Match hero-workshop.webp warm watercolor picture-book style, ivory paper texture and polished rich details. Same black-haired boy in orange shirt and blue overalls; white cloud robot with cyan face and purple antenna. Coherent anatomy and objects. No readable text, course numbers, logos or watermark."
+}

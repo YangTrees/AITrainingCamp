@@ -20,11 +20,11 @@ export function addPoemVersion(model,version,id){const next=structuredClone(mode
 export function applyQuotedRevision(version,request){
  const m=String(request).trim().match(/^第([一二三四1234])行(?:改成|换成)[“「]([^”」\r\n]{1,60})[”」][，,]?\s*其他三行(?:保持原样|不变)[。！!]?$/);
  if(!version)return {error:'先选一首诗，再试着换一句。'};
- if(!m)return {error:'这份演示只能按指定格式换一句。请点“填入修改示例”，把引号里的诗句换成自己的话。自由续写要等真实AI接入后才能试。'};
+ if(!m)return {error:'这份演示只能按指定格式换一句。请点“填入修改示例”，把引号里的诗句换成自己的话。自由改写请使用上方的AI创作区。'};
  const index='一二三四'.includes(m[1])?'一二三四'.indexOf(m[1]):Number(m[1])-1;
  if(!m[2].trim())return {error:'引号里还没有新的诗句。'};
  if(version.lines[index]===m[2].trim())return {error:'这一行已经是这句话了，可以直接保留这一版。'};
  const lines=[...version.lines];lines[index]=m[2].trim();
- return {lines,changedLine:index,theme:version.theme,source:version.source==='sample'||version.source==='sample-edited'?'sample-edited':version.source,request,label:'换了一句'};
+ return {lines,changedLine:index,theme:version.theme,source:version.source==='sample'||version.source==='sample-edited'?'sample-edited':version.source,...(version.model?{model:version.model}:{}),request,label:'换了一句'};
 }
-export const sourceLabel=source=>({'sample':'课堂样例','sample-edited':'课堂样例 · 我换了诗句','external':'从其他工具带入 · 未核验来源','manual':'自己写的诗稿','legacy':'从旧草稿带入 · 来源待确认'}[source]||'来源待确认');
+export const sourceLabel=source=>({'sample':'课堂样例','sample-edited':'课堂样例 · 我换了诗句','external':'从其他工具带入 · 未核验来源','manual':'自己写的诗稿','legacy':'从旧草稿带入 · 来源待确认','bailian':'阿里百炼生成'}[source]||'来源待确认');

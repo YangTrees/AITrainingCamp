@@ -7,7 +7,7 @@ import {storeFile,readFile} from './local-files.js';
 const route=(id,i)=>'#lesson/'+id+'/m/'+i;
 const status=()=>'<p data-program-status role="status" aria-live="polite" class="poem-status"></p>';
 let gameArt;
-async function artFor(l){if(l.programMode!=='tower')return null;if(!gameArt)gameArt=fetch('./assets/annual-games-clay.png').then(r=>{if(!r.ok)throw Error('游戏图片未能打开');return r.blob();}).then(b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);})).catch(error=>{gameArt=null;throw error;});return gameArt;}
+async function artFor(){return null;}
 export async function gameHTML(l,m){return annualProgramSource(l.programMode,{...m.settings,art:await artFor(l)});}
 function versionList(m){return '<label class="field"><span>选择版本</span><select data-game-version>'+m.versions.map((v,i)=>'<option value="'+e(v.id)+'" '+(v.id===m.selected?'selected':'')+'>第'+(i+1)+'版 · '+e(v.label)+'</option>').join('')+'</select></label>';}
 function settingsSummary(l,m){return '<div class="project-game-summary"><strong>'+e(m.settings.title)+'</strong><span>'+(l.programMode==='wheel'?e(m.settings.items.join(' · ')):l.programMode==='snake'?'速度：'+(m.settings.delay===500?'慢一点':m.settings.delay===180?'快一点':'原速度'):l.programMode==='maze'?'收三球 → 开星门 → 走到出口':'三处选两塔 · 两波纸团怪')+'</span></div>';}
