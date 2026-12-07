@@ -10,6 +10,6 @@ export function practiceMaterials(l){
  const n=l.globalNumber;
  if(n===5)return `<article class="pf-task-material"><span class="pf-label">你的题目</span><h4>书签活动第二批 · 材料与价格</h4><p class="nc-paper-text">${e(practiceMaterialsText[5])}</p><p class="pf-task-start">可以先告诉点点：“条件有点多，我不知道从哪儿开始。”</p></article>`;
  if(n===6)return `<figure class="pf-visit-task"><button type="button" class="project-image" data-project-zoom aria-label="放大本次校园参观任务图"><img src="./assets/lesson-quality/campus-visit.webp" alt="校园参观任务图：左边是图书馆，中间是花园，右边是科学教室，步道相连"></button><figcaption><span>图书馆<br><b>从这里出发，最后回到这里</b></span><span>校园花园<br><b>安排两次休息</b></span><span>科学教室<br><b>开放后再参观</b></span></figcaption><p>同一处花园可以经过两次。请点点帮忙排一排，看看有没有漏掉条件。</p></figure>`;
- if(n===7)return `<article class="pf-task-material"><span class="pf-label">你的材料 · 课堂模拟口述</span><h4>把旧书交换会的消息播清楚</h4><p class="nc-paper-text">${e(practiceMaterialsText[7])}</p><ol class="pf-radio-steps"><li>照着这段话录音，上传后选“把录音变成文字”。</li><li>选“写文字”，请点点整理成广播稿，核对改过的日期和地点。</li><li>选“把稿子读出来”，将核对好的正文放进输入框，生成配音并听一遍。</li></ol><p class="nc-source">暂时没有录音，也可以先选“写文字”，整理这段课堂口述。</p></article>`;
+ if(n===7)return `<article class="pf-task-material"><span class="pf-label">你的材料 · 课堂模拟口述</span><h4>把旧书交换会的消息播清楚</h4><p class="nc-paper-text">${e(practiceMaterialsText[7])}</p><ol class="pf-radio-steps"><li>照着这段话录音，上传后选“把录音变成文字”。</li><li>选“写文字”，请点点整理成广播稿，核对改过的日期和地点。</li><li>选“把稿子读出来”，将核对好的正文放进输入框，生成配音并听一遍。</li></ol><p class="nc-source">暂时没有录音（比如机房没有麦克风），也可以直接选“写文字”，整理这段课堂口述。</p></article>`;
  return '';
 }
