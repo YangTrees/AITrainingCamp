@@ -1,0 +1,9 @@
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {DatabaseSync} from 'node:sqlite';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {databaseStore,schemaSQL} from './bailian-storage.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)),runtime=path.join(root,'.bailian-runtime');
+export async function localEnvironment(){const env={...process.env};for(const name of ['.env','.env.local']){try{const source=await readFile(path.join(root,name),'utf8');for(const line of source.split(/\r?\n/)){const m=line.match(/^([A-Z][A-Z0-9_]*)\s*=\s*(.*)$/);if(m){let value=m[2].trim();if((value.startsWith('"')&&value.endsWith('"'))||(value.startsWith("'")&&value.endsWith("'")))value=value.slice(1,-1);if(value)env[m[1]]=value;}}}catch(error){if(error.code!=='ENOENT')throw error;}}return env;}
+let store;
+export async function localStore(){if(store)return store;await mkdir(runtime,{recursive:true});const sqlite=new DatabaseSync(path.join(runtime,'ai.sqlite'));sqlite.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');sqlite.exec(schemaSQL);const db={prepare(sql){let values=[];return {bind(...v){values=v;return this;},async first(){return sqlite.prepare(sql).get(...values)||null;},async run(){const r=sqlite.prepare(sql).run(...values);return {meta:{changes:Number(r.changes)}};}};}};const bucket={async put(key,bytes){const file=path.resolve(runtime,key);if(!file.startsWith(runtime+path.sep))throw Error('Invalid path');await mkdir(path.dirname(file),{recursive:true});await writeFile(file,bytes);},async get(key){const file=path.resolve(runtime,key);if(!file.startsWith(runtime+path.sep))throw Error('Invalid path');try{return {body:await readFile(file)};}catch(error){if(error.code==='ENOENT')return null;throw error;}}};store=databaseStore(db,bucket);return store;}

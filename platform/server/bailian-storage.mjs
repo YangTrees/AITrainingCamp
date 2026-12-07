@@ -1,0 +1,10 @@
+import {AIError} from './bailian-policy.mjs';
+export const schemaSQL=`CREATE TABLE IF NOT EXISTS ai_jobs (id TEXT PRIMARY KEY NOT NULL, owner TEXT NOT NULL, request_id TEXT NOT NULL, payload_hash TEXT NOT NULL, capability TEXT NOT NULL, created_ms INTEGER NOT NULL, state TEXT NOT NULL, data TEXT NOT NULL); CREATE UNIQUE INDEX IF NOT EXISTS ai_jobs_request ON ai_jobs(owner,request_id); CREATE INDEX IF NOT EXISTS ai_jobs_owner_time ON ai_jobs(owner,created_ms);`;
+export function databaseStore(db,bucket){return {
+ async get(id){const row=await db.prepare('SELECT data FROM ai_jobs WHERE id=?').bind(id).first();return row?JSON.parse(row.data):null;},
+ async find(owner,requestId){const row=await db.prepare('SELECT data FROM ai_jobs WHERE owner=? AND request_id=?').bind(owner,requestId).first();return row?JSON.parse(row.data):null;},
+ async insert(job,limits){const now=Date.now();let r;try{r=await db.prepare('INSERT INTO ai_jobs (id,owner,request_id,payload_hash,capability,created_ms,state,data) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM ai_jobs WHERE owner=? AND created_ms>?)<? AND (SELECT COUNT(*) FROM ai_jobs WHERE owner=? AND capability=? AND created_ms>?)<? AND (SELECT COUNT(*) FROM ai_jobs WHERE created_ms>?)<?').bind(job.id,job.owner,job.requestId,job.payloadHash,job.capability,job.createdMs,job.state,JSON.stringify(job),job.owner,now-3600000,limits.hourly,job.owner,job.capability,now-86400000,job.capability==='video'?limits.dailyVideo:1000,now-86400000,limits.globalDaily).run();}catch(err){const existing=await this.find(job.owner,job.requestId);if(existing)return {inserted:false,job:existing};throw err;}if(!r.meta?.changes)throw new AIError(429,'CLASS_QUOTA','本轮创作次数已用完，请稍后再试或请老师调整额度。');return {inserted:true,job};},
+ async save(job){await db.prepare('UPDATE ai_jobs SET state=?,data=? WHERE id=? AND owner=?').bind(job.state,JSON.stringify(job),job.id,job.owner).run();},
+ async put(key,bytes,mime){await bucket.put(key,bytes,{httpMetadata:{contentType:mime}});},
+ async file(key){return bucket.get(key);}
+};}

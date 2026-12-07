@@ -66,7 +66,7 @@ case 9:return '团团四种表情：'+m.slots.map(s=>s.caption).join('、')+'，
 case 10:return '团团神奇背包：'+v.appearance+'。三个格子分别放'+v.tool1+'（'+v.use1+'）、'+v.tool2+'（'+v.use2+'）、'+v.tool3+'（'+v.use3+'）。工具各有位置，不写字。';
 case 11:return '为《'+m.title+'》画海报：团团守护'+v.base+'基地，纸团怪从'+v.direction+'来。'+v.style+'，主体清楚，给标题留空白，不写字。';
 case 18:return '为森林探险分别设计团团和小飞鸟的独立角色图。团团：'+v.hero+'；小飞鸟：'+v.bird+'。共同画风：'+v.style+'。一次画一个角色，完整身体，背景简单，不写字。';
-case 112:return '为教室节水提醒牌画一张概念设计海报：帮助'+v.user+'解决'+v.problem+'。装置是'+v.device+'，装在'+v.place+'，用'+v.way+'提醒。画面要看清装置位置和提醒灯，上方留标题空白，不写字；不写已经量产或节水效果数据，用途说明由我最后加上。';
+case 112:return '为教室节水提醒牌画一张概念设计海报：帮助'+v.user+'解决'+v.problem+'。装置是'+v.device+'，装在'+v.place+'，用'+v.way+'提醒。画面要看清装置位置和提醒灯，顶部和说明区留白；画面里不要出现任何文字、字母、数字或标签，标题和用途说明由我最后自己排上去；不写已经量产或节水效果数据。';
 case 12:return '沿用参考海报的'+v.style+'，分别画团团、纸团怪、星光宝石，一次一个，背景简单，不写字。用途：'+m.slots.map(s=>s.label+'：'+s.caption).join('；')+'。';}}
 export function imageSlotPrompt(l,m,index=0){
  const n=l.globalNumber,v=m.values,slot=m.slots[index];if(!slot)return '';
