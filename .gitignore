@@ -19,3 +19,18 @@ Thumbs.db
 # Local env
 .env
 .env.local
+
+# 产物与临时目录（不入库）
+site-output/
+releases/
+.sites-release/
+tmp/
+output/
+开发素材/
+参考资料/参考IP/
+.workbuddy/
+platform/tmp/
+
+# 允许示例配置
+!.env.example
+!*.env.example
