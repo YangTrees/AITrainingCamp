@@ -44,8 +44,10 @@ imageSpecs[11].fields.find(x=>x[0]==='slogan')[2]='守住森林基地';
 imageSpecs[11].samples=[scene(3,'独立森林基地背景'),brandCharacter,lessonGamePieces.monster];
 imageSpecs[12].samples=[brandCharacter,lessonGamePieces.monster,lessonGamePieces.star];
 imageSpecs[18]={tag:'给探险队画出自己的样子',lead:'说清外形，一次画一个角色。',title:'森林探险 · 角色设计图',labels:['团团角色图','小飞鸟角色图'],captions:['黑色短发、橙色上衣、蓝色背带裤，完整身体','蓝色羽毛、白色腹部、黄色嘴巴，完整身体'],samples:[{src:'./assets/lesson-quality/forest-sprites.webp',rect:[35,35,340,500],size:[1536,1024],label:'团团角色参考',source:'sample'},{src:'./assets/lesson-quality/forest-sprites.webp',rect:[420,195,335,315],size:[1536,1024],label:'小飞鸟角色参考',source:'sample'}],fields:[['hero','团团的外形','黑色短发、橙色上衣、蓝色背带裤'],['bird','小飞鸟的外形','蓝色羽毛、白色腹部、黄色嘴巴'],['style','两张图共同的画风','温暖的水彩绘本插画']],steps:[['先说长什么样','挑选衣服、颜色和容易记住的特征。'],['一次画一位','选团团或小飞鸟，请AI画出完整身体，背景简单。'],['只改一处','想换配色或动作，用话说清楚要改哪里，其他外形保留。']],question:'角色的脚或翅膀被裁掉了，怎么办？',answer:'请AI把完整身体画出来，四周留一点空白，其他外形保留。'};
+imageSpecs[112]={tag:'一张海报，说清一个发明',lead:'把节水提醒牌画清楚，再配上短说明。',title:'教室节水提醒牌',labels:['海报主图','装置细节'],captions:['洗手池上方装着提醒牌，感应孔和提示灯都看得见','放大看：云朵提示灯、水滴感应孔和说明区'],samples:[{src:'./assets/lesson-quality/invention-poster-main.webp',label:'节水提醒牌海报主图',source:'sample'},{src:'./assets/lesson-quality/invention-poster-detail.webp',label:'节水提醒牌装置细节',source:'sample'}],fields:[['user','要帮助谁','洗手后忘记关水龙头的同学'],['problem','要解决什么问题','水一直滴，浪费水'],['device','发明是什么','节水提醒牌'],['place','装在哪里','洗手池上方'],['way','怎样提醒','水滴落下时亮灯，并提示关紧水龙头']],steps:[['先找问题','教室里哪里在浪费水？写清帮助谁、解决什么。'],['画清装置','说明装置外形、放在哪里、怎样提醒，关键部件要看得见。'],['排成海报','把标题、用途和“概念设计”说明放在图外，检查图能支持文字。']],question:'海报画得漂亮，就说明这个发明已经做出来了吗？',answer:'还没有。画的是概念设计，要写清放在哪里、怎样提醒，效果数据不能编。'};
+export const imageSpecNumber=l=>l.contentKey==='invention-poster'?112:(l.sourceNumber||l.globalNumber);
 // Keep an explicit description of fixed sample pictures so edited text cannot silently mislabel them.
-for(const n of [5,6,7,8,9,10,11,12,18])for(const image of imageSpecs[n].samples)image.sampleValues=Object.fromEntries(imageSpecs[n].fields.map(([key,,value])=>[key,value]));
+for(const n of [5,6,7,8,9,10,11,12,18,112])for(const image of imageSpecs[n].samples)image.sampleValues=Object.fromEntries(imageSpecs[n].fields.map(([key,,value])=>[key,value]));
 function brandDraftSamples(model,n){const m=structuredClone(model),defaults=imageSpecs[n].samples;let changed=false;for(const [i,slot]of(m.slots||[]).entries()){if(slot.image&&!slot.image.ref&&slot.image.source==='sample'&&slot.image.src!==defaults[i]?.src){slot.image=structuredClone(defaults[i]);changed=true;}}if(changed){m.selected=null;m.checked=[];}return m;}
 export const gameSpecs={
 13:{tag:'让指针和结果说同一件事',lead:'把六个选项，做成一个真的能转的转盘。',example:'名单换成小树、小花、小草、小鸟、小鱼、小鹿。标题改为“森林幸运转盘”。',supported:'六个选项、标题、绿色／蓝色／紫色／粉色',steps:[['写清六项','只用活动名或虚构昵称，六项要不同。'],['亲自转一次','看固定指针和结果文字，应该是同一项。'],['用文字改','改名单、标题或颜色，再转一次。']],checks:['六个选项是我想要的','指针和结果对得上','可以再次转动'],challenge:'连续转几次，同一项会不会再次出现？基础转盘允许重复。'},
@@ -54,7 +56,7 @@ export const gameSpecs={
 16:{tag:'选塔、升级，守住整片森林',lead:'把三种塔放到合适的位置，看子弹命中，再赚金币升级。',example:'初始金币改成300，怪物慢一点。',supported:'标题、主题颜色、开局金币140–600、基地3–20颗心、3–6波、怪物快慢',steps:[['选塔和位置','七处圆台能建塔。豌豆塔连射、冰晶塔减速、星光塔范围攻击。'],['打怪赚金币','按怪物出发，看子弹命中和血条变化。选已建的塔，试试升级或收回。'],['守住六波','怪到基地扣心，守完全部波次才赢。还能暂停、加速或使用星光支援。']],checks:['子弹命中后，怪物血量减少','金币可以建塔、升级和收回','波次、扣心、胜负和重开正常'],challenge:'同样的金币，你会多建一座塔，还是先升级？各试一次。'}
 };
 export const activeImageVersion=m=>m.versions.find(v=>v.id===m.selected)||null;
-export function initialImage(l,draft={}){if(draft.imageStudio?.schema===1)return brandDraftSamples(draft.imageStudio,l.globalNumber);const s=imageSpecs[l.globalNumber],old=draft.templateDesign;return {schema:1,lessonId:l.id,title:old?.title||s.title,author:old?.author||'',palette:'leaf',values:Object.fromEntries(s.fields.map(([k,,v])=>[k,v])),slots:s.labels.map((label,i)=>({label,caption:old?.text?.[i]||s.captions[i],image:old?.files?.[i]?{ref:old.files[i],label:old.files[i].name,source:'external'}:null})),prompt:draft.prompt||l.prompt,revision:l.follow,versions:[],selected:null,recall:true,titlePosition:'top',checked:[],reference:null,legacyText:old?.text?.join('\n')||''};}
+export function initialImage(l,draft={}){if(draft.imageStudio?.schema===1)return brandDraftSamples(draft.imageStudio,l.globalNumber);const s=imageSpecs[l.globalNumber],old=draft.templateDesign;return {schema:1,lessonId:l.id,title:old?.title||s.title,author:old?.author||'',palette:'leaf',values:Object.fromEntries(s.fields.map(([k,,v])=>[k,v])),slots:s.labels.map((label,i)=>({label,caption:old?.text?.[i]||s.captions[i],image:old?.files?.[i]?{ref:old.files[i],label:old.files[i].name,source:'external'}:l.globalNumber===112?structuredClone(s.samples[i]):null})),prompt:draft.prompt||l.prompt,revision:l.follow,versions:[],selected:null,recall:true,titlePosition:'top',checked:[],reference:null,legacyText:old?.text?.join('\n')||''};}
 export function imagePrompt(l,m){const v=m.values;switch(l.globalNumber){
 case 5:return '画'+v.city+'的'+v.shape+'冰箱贴，左边'+v.left+'、中间'+v.middle+'、右边'+v.right+'，都要看清。不写字，城市名我最后手动加。';
 case 6:return '保留真实地标'+v.landmark+'，加入想象的'+v.facility+'，在'+v.position+'，能'+v.purpose+'。做成'+v.shape+'冰箱贴，不写字，这是未来想象。';
@@ -64,9 +66,11 @@ case 9:return '团团四种表情：'+m.slots.map(s=>s.caption).join('、')+'，
 case 10:return '团团神奇背包：'+v.appearance+'。三个格子分别放'+v.tool1+'（'+v.use1+'）、'+v.tool2+'（'+v.use2+'）、'+v.tool3+'（'+v.use3+'）。工具各有位置，不写字。';
 case 11:return '为《'+m.title+'》画海报：团团守护'+v.base+'基地，纸团怪从'+v.direction+'来。'+v.style+'，主体清楚，给标题留空白，不写字。';
 case 18:return '为森林探险分别设计团团和小飞鸟的独立角色图。团团：'+v.hero+'；小飞鸟：'+v.bird+'。共同画风：'+v.style+'。一次画一个角色，完整身体，背景简单，不写字。';
+case 112:return '为教室节水提醒牌画一张概念设计海报：帮助'+v.user+'解决'+v.problem+'。装置是'+v.device+'，装在'+v.place+'，用'+v.way+'提醒。画面要看清装置位置和提醒灯，上方留标题空白，不写字；不写已经量产或节水效果数据，用途说明由我最后加上。';
 case 12:return '沿用参考海报的'+v.style+'，分别画团团、纸团怪、星光宝石，一次一个，背景简单，不写字。用途：'+m.slots.map(s=>s.label+'：'+s.caption).join('；')+'。';}}
 export function imageSlotPrompt(l,m,index=0){
  const n=l.globalNumber,v=m.values,slot=m.slots[index];if(!slot)return '';
+ if(n===112)return index===0?imagePrompt(l,m)+'只画海报主图：装置和洗手池的位置清楚，人物不挡住装置。':'只画提醒牌的正面细节：浅绿色圆角外壳、云朵形提示灯、水滴形感应孔和一块空白说明区。沿用海报主图的画风和装置设计，背景简单，不画人物，不写字。';
  if(n===18)return `请画森林探险的${index===0?'团团':'小飞鸟'}角色图。外形：${index===0?v.hero:v.bird}。${v.style}，${slot.caption}。只画这一个角色，完整身体，四周留白，背景简单或透明，不写字，不画游戏界面，不拼两位角色。`;
  if(n<8)return imagePrompt(l,m);
  if(n===8)return `只画《春晓》的第${index+1}格：“${poems.spring.lines[index]}”。画面是${slot.label}：${slot.caption}。人物保持${v.character}，沿用${v.style}。${index===2?'这是回忆昨夜的风雨，要与清晨的画面区分开。':''}只给一张完整插图，不拼四格，不写诗句。`;

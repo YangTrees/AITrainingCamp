@@ -1,5 +1,5 @@
 export const STORAGE_KEY='xingya-camp-v1';
-export const freshState=()=>({schemaVersion:1,curriculumVersion:10,track:'low',progress:{},drafts:{},archivedDrafts:{},artifacts:[],lastLesson:null});
+export const freshState=()=>({schemaVersion:1,curriculumVersion:10,track:'low',progress:{},drafts:{},archivedDrafts:{},artifacts:[],projects:{},lastLesson:null});
 let memory=freshState(),memoryOnly=false;
 const moved={3:5,4:6,5:7,6:8,7:9,8:10,9:11,10:12,11:13,13:14,15:16};
 function migrateCurriculum(value){
