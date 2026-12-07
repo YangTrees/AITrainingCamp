@@ -1,0 +1,53 @@
+/* AI探索站: native diagrams stay sharp, IP art keeps the established book style. */
+.nc-app .xp-exploration{--xp-paper:#fffcf3;--xp-moss:#56785f;--xp-sky:#39728a;--xp-outline:#d5d8c5}
+.xp-conversation{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;margin:4px 0 30px;align-items:stretch}
+.xp-dialogue{display:flex;gap:12px;align-items:flex-end;min-width:0;margin:0}
+.xp-character{width:112px;height:168px;object-fit:contain;object-position:center bottom;flex:none;filter:drop-shadow(0 5px 2px #68745012)}
+.xp-bubble{position:relative;align-self:center;padding:22px 23px;border:1px solid #d9d6c2;background:#fffaf0;border-radius:22px 22px 22px 5px;box-shadow:0 5px 0 #b9b5a110;min-width:0}
+.xp-bubble:before{content:'';position:absolute;width:13px;height:13px;background:inherit;border-left:1px solid #d9d6c2;border-bottom:1px solid #d9d6c2;left:-7px;bottom:27px;transform:rotate(45deg)}
+.xp-bubble>span{display:block;font-size:12px;font-weight:650;color:#94703e;letter-spacing:.06em;margin-bottom:8px}
+.nc-app .xp-bubble h2{font-size:23px!important;line-height:1.7!important;margin:0!important;color:#304f5b}
+.nc-app .xp-bubble p{font-size:17px!important;line-height:1.9!important;color:#34544d;margin:0!important}
+.xp-dian .xp-bubble{background:#eef3e5;border-color:#cbd9c1}
+.xp-dian .xp-bubble:before{border-color:#cbd9c1}
+.xp-dian .xp-bubble>span{color:#52735a}
+.xp-board{padding:22px;background:#eeebdc url('./assets/brand/paper-grain.svg');border:1px solid #d8d5be;border-radius:19px;box-shadow:inset 0 1px #fffdf7,0 6px 22px #53613f06}
+.xp-board>header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.xp-board-label{color:#54725b;font-size:13px;letter-spacing:.04em;font-weight:650}
+.xp-material-label{font-size:11px;color:#7b7d66;border:1px solid #d3d4be;border-radius:5px;padding:4px 8px;background:#faf8ed;white-space:nowrap}
+.xp-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.xp-frame{position:relative;min-width:0;margin:0;padding:16px 14px 17px;background:var(--xp-paper);border:1px solid #d8d8c4;border-radius:13px;box-shadow:0 4px 0 #b5baa51a}
+.xp-frame:nth-child(2){background:#f6f8ed}.xp-frame:nth-child(3){background:#f1f6f5}
+.xp-frame:not(:last-child):after{content:'→';position:absolute;right:-21px;top:47%;font-size:23px;color:#7f9a80;z-index:1}
+.xp-frame-top{display:flex;gap:9px;align-items:flex-start;min-height:43px}
+.xp-frame-top>span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;flex:none;background:#e6edd9;color:#5a7a5e;font-size:12px;font-weight:700;margin-top:2px}
+.nc-app .xp-frame-top h3{font-size:16px!important;line-height:1.65!important;margin:0!important;color:#395c58}
+.xp-illustration{position:relative;display:block;width:100%;border:0;background:transparent;padding:0;cursor:zoom-in;border-radius:10px;margin:7px 0 8px;overflow:hidden}
+.xp-illustration svg{display:block;width:100%;height:auto;overflow:visible}
+.xp-illustration:after{content:'↗';position:absolute;right:1px;bottom:3px;font-size:15px;color:#7a9485;background:#fffdf1d9;border-radius:5px;padding:0 5px;opacity:.7}
+.xp-illustration:hover{background:#e3e9d343}.xp-illustration:hover:after{opacity:1}
+.xp-frame figcaption{font-size:14px;line-height:1.85;color:#52665c;border-top:1px dashed #d9dcc9;padding:11px 2px 0;min-height:59px}
+.xp-compare{margin-top:26px;border:1px solid #d5decc;background:#f6f8ef;border-radius:16px;padding:22px 26px}
+.xp-compare>header{display:flex;align-items:center;gap:15px;margin-bottom:18px}
+.xp-compare>header>img{width:57px;height:64px;object-fit:contain;flex:none}
+.nc-app .xp-compare h3{margin:5px 0 0!important;font-size:21px!important;line-height:1.65!important}
+.xp-choices{gap:10px;margin:0 0 17px;padding-left:72px}
+.nc-app .xp-choices button{font-size:15px;padding:10px 15px;max-width:100%;text-align:left}
+.xp-answer{background:#fffdf6;border:1px solid #d8ddcc;border-left:4px solid #86a88c;padding:18px 21px;border-radius:4px 12px 12px 4px;margin-left:72px}
+.nc-app .xp-answer p{white-space:pre-line;margin:0 0 9px!important;font-size:17px!important;line-height:1.85!important;color:#304f5a}
+.nc-app .xp-answer strong{font-size:14px;line-height:1.8;color:#5a7559;font-weight:500}
+.xp-takeaway{display:flex;align-items:flex-start;gap:14px;padding:21px 25px;margin:22px 0;background:#f5edda;border:1px solid #e0d4b5;border-radius:12px}
+.xp-takeaway>span{color:#b18a4a;font-size:25px;line-height:1.4}
+.nc-app .xp-takeaway p{color:#6b5738;font-size:17px!important;line-height:1.85!important;margin:0!important;font-weight:600}
+.xp-goals{margin:28px 0 20px}.nc-app .xp-goals h3{font-size:17px!important;margin:0 0 13px!important}
+.xp-goals ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0;padding:0;list-style:none;counter-reset:xp-goal}
+.xp-goals li{counter-increment:xp-goal;display:flex;gap:10px;padding:14px 15px;border-top:2px solid #bccfba;background:#f2f5eb;color:#486351;font-size:15px;line-height:1.8;border-radius:0 0 8px 8px}
+.xp-goals li:before{content:counter(xp-goal,decimal-leading-zero);color:#87a181;font-size:13px;font-weight:650;padding-top:2px}
+.xp-read-more{border-top:1px dashed #d5d8c4;margin:25px 0 8px;padding-top:15px}
+.xp-read-more>summary{font-size:14px;color:#58775f;cursor:pointer;width:fit-content}.xp-read-more[open]>summary{margin-bottom:15px}
+.xp-read-more .nc-narration{max-width:850px;font-size:16px!important;margin-bottom:16px!important}
+@media(max-width:1150px){.xp-conversation{gap:18px;grid-template-columns:1fr 1.1fr}.xp-character{width:87px;height:140px}.xp-bubble{padding:18px}.nc-app .xp-bubble h2{font-size:21px!important}.xp-frames{gap:17px}.xp-board{padding:18px}.xp-frame{padding:14px 10px}.xp-frame:not(:last-child):after{right:-17px;font-size:20px}.nc-app .xp-frame-top h3{font-size:15px!important}.xp-frame-top{gap:7px}}
+@media(max-width:950px){.xp-conversation{grid-template-columns:1fr;gap:18px}.xp-character{width:100px;height:145px}.xp-bubble{flex:1}.xp-frames{gap:14px}.xp-frame:not(:last-child):after{right:-15px;font-size:18px}.xp-frame-top{min-height:52px}.xp-board{padding:15px}.nc-app .xp-compare h3{font-size:19px!important}}
+@media(max-width:760px){.xp-frames{grid-template-columns:1fr;gap:18px}.xp-frame{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1fr);grid-template-areas:'art title' 'art caption';gap:0 14px;padding:16px 12px;align-items:center}.xp-frame-top{grid-area:title;min-height:0;align-self:end;padding-bottom:7px}.xp-illustration{grid-area:art;margin:0}.xp-frame figcaption{grid-area:caption;align-self:start;min-height:0;padding-top:8px;font-size:14px}.xp-frame:not(:last-child):after{content:'↓';right:49%;top:auto;bottom:-24px;font-size:19px}.xp-board>header{margin-bottom:16px}.xp-goals ol{grid-template-columns:1fr;gap:8px}.xp-goals li{border-top:0;border-left:2px solid #b4c7b0;border-radius:0 8px 8px 0;padding:10px 13px}.xp-choices,.xp-answer{padding-left:0;margin-left:0}.xp-answer{padding:16px 18px}.xp-compare{padding:20px}.xp-material-label{font-size:10px}.xp-board-label{font-size:12px}}
+@media(max-width:450px){.xp-character{width:69px;height:115px}.xp-dialogue{gap:10px}.xp-bubble{padding:14px 15px;border-radius:17px 17px 17px 4px}.nc-app .xp-bubble h2{font-size:18px!important}.nc-app .xp-bubble p{font-size:16px!important;line-height:1.85!important}.xp-bubble>span{font-size:11px}.xp-board{padding:12px 10px}.xp-board>header{gap:6px}.xp-material-label{padding:3px 5px;letter-spacing:0}.xp-frame{grid-template-columns:113px minmax(0,1fr);gap:0 9px;padding:13px 9px}.xp-frame-top{gap:5px}.xp-frame-top>span{width:19px;height:19px;font-size:10px}.nc-app .xp-frame-top h3{font-size:14px!important}.xp-frame figcaption{font-size:13px;padding-top:6px}.xp-illustration:after{font-size:12px}.xp-compare{padding:17px 14px}.xp-compare>header{gap:10px}.xp-compare>header>img{width:43px;height:51px}.nc-app .xp-compare h3{font-size:18px!important}.nc-app .xp-choices button{font-size:14px;padding:9px 12px}.xp-answer{padding:14px}.nc-app .xp-answer p{font-size:16px!important}.xp-answer strong{font-size:13px!important}.xp-takeaway{padding:16px;gap:11px}.nc-app .xp-takeaway p{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){.xp-exploration *{transition:none!important;animation:none!important}}

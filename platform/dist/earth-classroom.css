@@ -1,0 +1,154 @@
+/* Earth classrooms share the illustrated desk of lessons 1 and 13. */
+.ec-app,.ec-saved{color:#263e50}
+.ec-app .cl-instruction h2{padding-right:10px}
+.ec-app .cl-controls>p{color:#263e50;line-height:1.9}
+.ec-choice-list,.ec-evidence-list{display:grid;gap:10px}
+.ec-choice-list .cl-button,.ec-evidence-list .cl-button{justify-content:flex-start;text-align:left;line-height:1.8}
+.ec-choice-list [aria-pressed=true],.ec-evidence-list [aria-pressed=true]{border-color:#719bb0;background:#e7f0f2;box-shadow:inset 3px 0 #568aa5}
+.ec-checks{display:grid;gap:14px;padding:8px 0}
+.ec-checks label,.ec-toggle{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.8;color:#263e50;cursor:pointer}
+.ec-checks input,.ec-toggle input{width:18px;height:18px;margin:4px 0 0;flex:none;accent-color:#326e91}
+.ec-source{max-width:550px;margin:12px auto;padding:25px 28px;background:#fffdf6 url('./assets/brand/paper-grain.svg');border:1px solid #d5c8aa;border-radius:5px 14px 14px 5px;box-shadow:3px 5px 0 #dbc6a15c;color:#263e50}
+.ec-source h3{font-size:23px;line-height:1.5;margin:17px 0 13px;color:#2f6583}
+.ec-source p{font-size:17px;line-height:2.1;white-space:pre-wrap;margin:0;color:#263e50}
+.ec-source mark{background:#f9db92;color:#263e50;border-radius:4px;padding:2px 3px}
+.ec-source-pair{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px;align-items:start}
+.ec-source-pair .ec-source{padding:22px;margin:10px 0}
+.ec-source-pair .cl-paper{padding:24px;transform:none;margin:10px 0 20px;min-height:0}
+.ec-source-pair h2{font-size:23px}
+.ec-source-pair .ec-source p{font-size:16px}
+.ec-text-paper{min-height:330px;color:#263e50}
+.ec-recipient{font-size:15px;color:#536575;margin-bottom:14px}
+.ec-acrostic b{display:inline-block;background:#f2e2b8;color:#79572f;border-radius:5px;padding:0 7px;margin-right:5px}
+.ec-spelling,.ec-blessing-check{display:flex;gap:9px;margin:19px 0 0}
+.ec-spelling span,.ec-blessing-check span{display:grid;place-items:center;min-width:36px;min-height:36px;border:1px solid #e3c88e;border-radius:7px;background:#f7e9c7;color:#79572f;font-size:19px;font-weight:700}
+.ec-wrong{background:#f8d6cc!important;color:#8a392a!important}
+.ec-facts{margin:0}
+.ec-facts>div{padding:13px 0;border-bottom:1px dashed #dacdb4}
+.ec-facts>div:last-child{border:0}
+.ec-facts dt{font-size:14px;color:#536575}
+.ec-facts dd{font-size:19px;line-height:1.8;color:#263e50;margin:3px 0 0;overflow-wrap:anywhere}
+.ec-invitation{white-space:pre-wrap;font-size:18px;line-height:2;color:#263e50}
+.ec-envelope-mark{text-align:right;color:#9b7037;font-size:38px;margin-top:15px}
+.ec-plan{position:relative;max-width:720px;margin:12px auto 30px;padding:30px;background:#fffdf6 url('./assets/brand/paper-grain.svg');border:1px solid #dfcfad;border-radius:7px 17px 17px 7px;box-shadow:4px 6px 0 #ddc69e77}
+.ec-plan h2{font-size:26px;color:#2f6583;margin:20px 0 24px;overflow-wrap:anywhere}
+.ec-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ec-plan-grid section{min-width:0;min-height:100px;padding:18px;border:1px dashed #ccba97;background:#f9f1df;border-radius:4px 14px 5px 14px}
+.ec-plan-grid section:nth-child(3n+2){background:#eaf0ed;border-color:#b4c7bc}
+.ec-plan-grid section:nth-child(3n){background:#f4e9df}
+.ec-plan-grid section>span{display:block;font-size:14px;color:#536575;margin-bottom:10px}
+.ec-plan-grid strong{font-size:19px;font-weight:650;line-height:1.6;overflow-wrap:anywhere}
+.ec-app .project-paper,.ec-saved .project-paper{position:relative;max-width:740px;margin:12px auto 24px;padding:24px;background:#fffdf6 url('./assets/brand/paper-grain.svg');border:1px solid #dfcfad;border-radius:7px 16px 16px 7px;box-shadow:3px 5px 0 #e3d0ac,0 10px 24px #85632d15;color:#263e50;z-index:2}
+.ec-app .project-paper-head>span,.ec-saved .project-paper-head>span{font-size:14px;color:#79572f}
+.ec-app .project-paper .project-paper-head h3,.ec-saved .project-paper .project-paper-head h3{font-size:26px;color:#2f6583;overflow-wrap:anywhere}
+.ec-app .project-paper-head>p,.ec-saved .project-paper-head>p{font-size:14px;color:#536575}
+.ec-app .project-tile-caption strong,.ec-saved .project-tile-caption strong{font-size:16px;color:#263e50}
+.ec-app .project-tile-caption p,.ec-saved .project-tile-caption p{font-size:14px;line-height:1.8;color:#536575}
+.ec-app .project-paper footer,.ec-saved .project-paper footer{font-size:14px;color:#536575;border-color:#dfcfad}
+.ec-app .project-paper .project-image,.ec-saved .project-paper .project-image{height:auto;min-height:0;display:block;border-radius:9px;background:#f7f1e6}
+.ec-app .project-image>img,.ec-app .project-image>svg,.ec-saved .project-image>img,.ec-saved .project-image>svg{display:block;width:100%;height:auto;max-height:370px;object-fit:contain;aspect-ratio:auto}
+.ec-app .grid-four .project-image>svg,.ec-app .grid-four .project-image>img{max-height:240px}
+.ec-app .project-image>svg,.ec-saved .project-image>svg{width:min(100%,calc(var(--ec-art-height,370px) * var(--crop-ratio,1.5)));height:auto;max-height:none;margin:0 auto}
+.ec-app .grid-four .project-image>svg{--ec-art-height:240px;max-height:none}
+.ec-app .project-image{--ec-art-height:370px}
+.ec-app .project-picture-grid.grid-three,.ec-saved .project-picture-grid.grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ec-app .grid-three .project-image>svg,.ec-app .grid-three .project-image>img,.ec-app .grid-poster .project-tile:not(:first-child) .project-image>svg,.ec-app .grid-poster .project-tile:not(:first-child) .project-image>img{max-height:190px}
+.ec-app .project-imagination,.ec-saved .project-imagination{background:#edf1e4;border:1px solid #cbd3b5;color:#344d37}
+.ec-app .project-imagination p,.ec-saved .project-imagination p{font-size:16px;line-height:1.9}
+.ec-app .project-memory,.ec-saved .project-memory{font-size:13px;color:#654872;background:#eadff0}
+.ec-app .project-poem,.ec-saved .project-poem{font-size:18px;color:#263e50;line-height:2}
+.ec-app .project-slogan,.ec-saved .project-slogan{color:#405d44}
+.ec-slot-stage{position:relative;z-index:2;max-width:780px;margin:0 auto}
+.ec-slot-main{padding:16px;background:#fffdf6;border:1px solid #d9c8a7;border-radius:14px;box-shadow:0 4px 0 #e2cda8}
+.ec-slot-main .project-image>img,.ec-slot-main .project-image>svg{max-height:430px}
+.ec-app .ec-slot-main .project-image>svg{--ec-art-height:430px;max-height:none}
+.ec-app .grid-three .project-image>svg,.ec-app .grid-poster .project-tile:not(:first-child) .project-image>svg{--ec-art-height:190px;max-height:none}
+.project-zoom svg.project-crop{width:min(100%,calc(75vh * var(--crop-ratio,1.5)));height:auto;max-height:none;margin:0 auto}
+.ec-filmstrip{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.ec-filmstrip button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #d6c2a0;border-radius:9px;background:#fffaf0;color:#536575;font-size:14px}
+.ec-filmstrip button>span{display:grid;place-items:center;width:23px;height:23px;background:#eee1c5;border-radius:50%;font-size:13px}
+.ec-filmstrip button[aria-pressed=true]{border-color:#84a6b8;background:#e8f0f2;color:#2f6583}
+.ec-filmstrip .cl-icon{width:16px;color:#3f7657}
+.ec-app .project-empty{min-height:200px;background:#f8f2e5;border-color:#d8c6a2;color:#79572f}
+.ec-app .project-empty span{font-size:16px}
+.ec-rule-map{display:grid;gap:15px}
+.ec-rule-map section{position:relative;padding:18px 20px 18px 63px;background:#f9f1df;border:1px solid #e2d4b8;border-radius:12px}
+.ec-rule-map b{position:absolute;left:17px;top:19px;display:grid;place-items:center;width:29px;height:29px;background:#e7d1a6;color:#79572f;border-radius:50%;font-size:15px}
+.ec-rule-map h3{font-size:19px;color:#2f6583;margin:0 0 5px}
+.ec-rule-map p{font-size:16px;line-height:1.8;color:#263e50;margin:0}
+.ec-game-holder{position:relative;z-index:2;min-width:0;min-height:0;width:100%;border:1px solid #d6bc8c;border-radius:15px;background:#fffaf0;overflow:hidden;box-shadow:0 4px 0 #dfccab8c}
+.ec-game-holder iframe{display:block;width:100%;height:520px;border:0;background:#fffaf0}
+.ec-game-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-shrink:0;z-index:3}
+.ec-game-heading .cl-work-heading{margin:0!important}
+.ec-game-heading .cl-button{padding:6px 12px;min-height:35px;font-size:13px!important}
+.ec-game-focus .cl-stage{position:fixed!important;inset:10px!important;z-index:100;height:calc(100dvh - 20px)!important;padding:12px!important;display:flex!important;flex-direction:column;gap:0;border-radius:15px!important;overflow:hidden!important}
+.ec-game-focus .ec-game-holder{flex:1;min-height:0;overflow:auto}
+.ec-game-focus .ec-game-holder iframe{height:100%!important;min-height:300px}
+.ec-game-focus .cl-stage .cl-version{position:absolute;top:13px;right:140px;margin:0;max-width:260px}
+.ec-game-focus .cl-stage:before{display:none}
+@media(max-width:620px){.ec-game-focus .cl-stage{inset:0!important;height:100dvh!important;border-radius:0!important;padding:8px!important}.ec-game-focus .cl-version{display:none!important}.ec-game-focus .ec-game-heading{margin-bottom:8px}.ec-game-focus .ec-game-holder iframe{min-height:620px}}
+.ec-saved .ec-game-holder iframe{height:560px}
+.ec-saved.ec-game .cl-saved-grid{grid-template-columns:minmax(0,1.8fr) minmax(260px,.8fr)}
+.ec-app .cl-stage-wheel>.ec-plan{overflow:auto;max-width:100%;width:100%}
+.ec-app .cl-stage-wheel .cl-version{position:static;margin:12px 0 0;max-width:100%;flex-shrink:0;align-self:center}
+.ec-app .cl-stage-wheel .cl-desk-friends{display:none}
+.ec-app .cl-import>.project-image{max-width:260px;margin:10px auto}
+.ec-app.ec-image .project-paper-head{padding-bottom:10px}
+.ec-app.ec-image .project-picture-grid:not(.grid-four):not(.grid-three):not(.grid-poster):not(.grid-tools) .project-image>svg{--ec-art-height:clamp(180px,calc(100dvh - 500px),320px)}
+.ec-app.ec-image .grid-four .project-image>svg{--ec-art-height:clamp(130px,calc(50dvh - 200px),210px)}
+.ec-app :is(button,input,select,textarea):focus-visible,.ec-saved :is(button,input,select,textarea):focus-visible{outline:3px solid #4380a3;outline-offset:3px}
+@media(min-width:901px){.ec-game-holder{flex:1}.ec-game-holder iframe{height:100%}.ec-source-pair{min-width:560px}}
+@media(min-width:901px) and (max-width:1120px){.ec-source-pair{min-width:0;grid-template-columns:1fr}.ec-source-pair .cl-paper,.ec-source-pair .ec-source{max-width:500px;margin:10px auto 20px;width:100%}}
+@media(max-width:900px){
+ .ec-source-pair{grid-template-columns:1fr;gap:20px}.ec-source-pair .cl-paper,.ec-source-pair .ec-source{max-width:550px;margin:10px auto;width:100%}
+ .ec-app .project-paper,.ec-saved .project-paper{padding:20px}
+ .ec-app .cl-stage-wheel .cl-version{margin:14px auto 0}
+ .ec-game-holder iframe{height:560px}
+ .ec-saved.ec-game .cl-saved-grid{grid-template-columns:1fr}
+ .ec-app .cl-goals{display:block;font-size:15px}.ec-app .cl-goals strong{font-size:14px}
+ .ec-app[data-mobile-pane=work] .cl-controls:has(.ec-choice-list){display:block}
+ .ec-app[data-mobile-pane=work] .cl-controls:has(.ec-choice-list)>.ec-choice-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .ec-app[data-mobile-pane=work] .ec-choice-list .cl-button{justify-content:center;padding:10px 6px;font-size:14px!important}
+ .ec-app[data-mobile-pane=work] .ec-choice-list .cl-icon{display:none}
+}
+
+@media(max-width:480px){
+ .ec-plan{padding:20px;margin:8px auto 20px}.ec-plan h2{font-size:23px;margin:16px 0 20px}
+ .ec-plan-grid{gap:10px}.ec-plan-grid section{padding:13px;min-height:90px}.ec-plan-grid strong{font-size:17px}
+ .ec-app .project-paper,.ec-saved .project-paper{padding:16px}
+ .ec-app .project-paper .project-paper-head h3,.ec-saved .project-paper .project-paper-head h3{font-size:23px}
+ .ec-app .project-tile-caption strong{font-size:15px}.ec-app .project-tile-caption p{font-size:14px}
+ .ec-app .grid-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+ .ec-app .project-picture-grid.grid-three,.ec-saved .project-picture-grid.grid-three{grid-template-columns:1fr}
+ .ec-app .grid-tools .project-tile-caption strong{font-size:14px}
+ .ec-source{padding:21px}.ec-source h3{font-size:21px}.ec-source p{font-size:16px}
+ .ec-rule-map section{padding:15px 14px 15px 52px}.ec-rule-map b{left:12px;top:15px}
+ .ec-rule-map h3{font-size:18px}.ec-slot-main{padding:10px}.ec-filmstrip{gap:7px}
+ .ec-filmstrip button{padding:7px 9px;font-size:13px}
+ .ec-game-holder iframe{height:550px}
+}
+
+/* The reference demo fits the classroom window; opening an image still shows its full size. */
+.ec-app .image-demo header{padding:9px 13px;gap:4px}
+.ec-app .image-demo header h3{font-size:18px}
+.ec-app .image-demo header small{font-size:11px}
+.ec-app .image-demo .id-body{padding:10px 12px}
+.ec-app .image-demo .id-stage>.project-image svg,.ec-app .image-demo .id-stage>.project-image img,.ec-app .image-demo .id-two>.project-image svg,.ec-app .image-demo .id-two>.project-image img{max-height:28vh}
+.ec-app .image-demo .id-two .project-image svg,.ec-app .image-demo .id-two .project-image img{max-height:26vh}
+.ec-app .image-demo .id-thumbs .project-image svg,.ec-app .image-demo .id-thumbs .project-image img{height:50px;max-height:50px}
+.ec-app .image-demo .id-toolbar{margin:8px 0;gap:6px}
+.ec-app .image-demo .id-button{padding:6px 10px;font-size:13px}
+.ec-app .image-demo .id-caption{font-size:14px;margin-top:7px;line-height:1.5}
+.ec-app .image-demo .id-caption strong{font-size:18px}
+.ec-app .image-demo .id-tool-info{padding:10px}
+.ec-app .image-demo .id-tool-info h4{font-size:18px;margin-bottom:5px}
+.ec-app .image-demo .id-tool-info p{font-size:14px}
+.ec-app .image-demo .id-poster{width:min(100%,32vh);margin:auto}
+.ec-app .image-demo .poster-title h3{font-size:clamp(18px,2.2vw,28px)}
+.ec-app .image-demo .poster-title span{font-size:9px;letter-spacing:.04em}
+.ec-app .image-demo .poster-title p{font-size:11px}
+.ec-app .image-demo .id-scene{max-width:44vh;margin:auto}
+.ec-app .image-demo[data-image-demo="7"] .id-paper{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:center;padding:12px}
+.ec-app .image-demo[data-image-demo="7"] .id-paper .project-image svg,.ec-app .image-demo[data-image-demo="7"] .id-paper .project-image img{max-height:29vh}
+.ec-app .image-demo[data-image-demo="7"] .id-poem{font-size:16px;line-height:1.8}
+.ec-app .image-demo[data-image-demo="7"] .id-poem h4{font-size:22px;margin:4px 0}
