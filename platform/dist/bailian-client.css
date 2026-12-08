@@ -17,3 +17,11 @@
 .poem-ai-step>div{flex:1;min-width:0}
 .ba-refresh{background:transparent;border-color:#cfd6c4;color:#5d6f57;font-size:14px;min-height:44px}
 .ba-refresh:hover{border-color:#8fa383;color:#3d5540}
+
+/* 2026-12-08 模型接入选择设定：接入状态、课堂路径与静态版说明 */
+.ba-access{margin:0 0 10px;padding:8px 11px;border-radius:10px;background:#eef4e6;border:1px solid #d7e2c8;font-size:13px;line-height:1.7;color:#405b3d}
+.ba-path{margin:0 0 12px;font-size:14px;line-height:1.8;color:#4a5e46}
+.ba-static-note{padding:18px 20px;border:1px dashed #cdd8bd;border-radius:16px;background:#fbfaf0}
+.ba-static-note h3{margin:2px 0 10px;font-size:19px;color:#2f4f3a}
+.ba-static-note p{margin:0 0 10px;font-size:14px;line-height:1.8;color:#4f6049}
+.ba-static-note .nc-source{font-size:13px;color:#6a7861}

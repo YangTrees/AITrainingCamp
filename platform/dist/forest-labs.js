@@ -104,8 +104,21 @@ function ruleResult(value) {
   return {ok: true, message: '四条规则都在演示里找到了。试一次：①按两下方向键，角色动了吗？②捡一颗星，数字加一了吗？③时间到了，会提示失败吗？三个都说得出，就可以请AI做第一版。'};
 }
 
-function reportText(value) {
-  const get = k => (value.test[k] || '').trim();
+export function gridLayoutText(grid) {
+  const g = Array.isArray(grid) ? grid : [];
+  const labels = {start: '起点', stone: '石头', star: '星星', gate: '星门'};
+  const lines = [];
+  for (let y = 0; y < H; y++) {
+    const row = [];
+    for (let x = 0; x < W; x++) row.push(labels[g[y * W + x]] || '·');
+    lines.push('第' + (y + 1) + '行：' + row.join(' '));
+  }
+  return lines.join('\n');
+}
+
+export function reportText(value) {
+  const t = value.test || {};
+  const get = k => (t[k] || '').trim();
   const lines = [];
   lines.push('我在这一版里这样操作：' + (get('step') || '（还没写操作步骤）'));
   lines.push('我希望出现：' + (get('expect') || '（还没写期待）'));

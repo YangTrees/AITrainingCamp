@@ -225,3 +225,8 @@
 .fl-recheck legend{font-size:13px;color:#5d6a52;padding:0 4px}
 .fl-check{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;color:#46543f}
 @media(max-width:720px){.fl-grid{max-width:100%}.fl-rule{grid-template-columns:1fr}}
+
+/* 2026-12-08 森林项目三课：参考示例各自只看一件事 */
+.nc-forest-note{margin:0 0 16px;padding:14px 18px;border:1px solid #d7dfc8;border-radius:14px;background:#f7f9ee}
+.nc-forest-note h3{margin:0 0 6px;font-size:18px;color:#2f4f3a}
+.nc-forest-note p{margin:0;font-size:14px;line-height:1.8;color:#52634c}

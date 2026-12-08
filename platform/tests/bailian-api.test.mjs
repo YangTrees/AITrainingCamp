@@ -61,9 +61,12 @@ test('程序结构不成立时带着问题重修一次，修不好就报错而�
  assert.equal(calls,2);
 });
 
-test('大程序不会静默截断；纯静态模式不渲染不可用的在线创作入口',()=>{
+test('大程序不会静默截断；纯静态模式只给说明、不渲染不可用的在线创作入口',()=>{
  const l=nextLessons.find(x=>x.globalNumber===13),context=buildAIContext(l,{ai:{programHtml:'a'.repeat(130000)}},{});assert.ok(context.length>125000);assert.throws(()=>validateInput(payload({lessonId:l.id,capability:'code',context})),err=>err.code==='CONTEXT_TOO_LARGE');
- assert.equal(bailianMarkup(l,{}, {staticOnly:true}),'');assert.match(bailianMarkup(l,{}, {staticOnly:false}),/data-bailian/);
+ const staticPanel=bailianMarkup(l,{}, {staticOnly:true});
+ assert.doesNotMatch(staticPanel,/data-ba-generate|data-ba-prompt|data-ba-capability|data-bailian=/,'静态版不能出现任何在线生成控件');
+ assert.match(staticPanel,/这一版没有接大模型/,'静态版要说明为什么没有生成入口');
+ assert.match(bailianMarkup(l,{}, {staticOnly:false}),/data-bailian/);
 });
 
 test('服务端保管密钥，校验登录和来源，未配置时不调用模型',async()=>{
