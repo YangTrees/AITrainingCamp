@@ -4,6 +4,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {writeZip} from './zip-writer.mjs';
 const run=promisify(execFile),root=fileURLToPath(new URL('../',import.meta.url));
 const stamp=process.argv[2]||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
 if(!/^\d{8}(?:-[a-zA-Z0-9]+)?$/.test(stamp))throw Error('使用 YYYYMMDD 或 YYYYMMDD-版本号作为包名');
@@ -38,8 +39,9 @@ await inspect(stage);
 await cp(path.join(root,'deploy/静态部署说明.md'),path.join(stage,'静态部署说明.md'));
 await cp(path.join(root,'deploy/静态部署说明.md'),path.join(output,'静态部署说明.md'));
 const tar=process.platform==='win32'?'tar.exe':'tar',zip=path.join(output,'AITrainingCamp-static-'+stamp+'.zip'),tgz=path.join(output,'AITrainingCamp-static-'+stamp+'.tar.gz');
-// Windows bsdtar treats "D:\..." as a remote host; keep archive paths relative to cwd.
-await run(tar,['-a','-cf',path.basename(zip),'AITrainingCamp'],{cwd:output,maxBuffer:2*1024*1024});
+// Real PKZIP: Windows bsdtar's -a writes a TAR despite the .zip extension.
+await writeZip(zip,'AITrainingCamp',output);
+// Windows bsdtar treats "D:\..." as a remote host; keep tar paths relative to cwd.
 await run(tar,['-czf',path.basename(tgz),'AITrainingCamp'],{cwd:output,maxBuffer:2*1024*1024});
 const hashes=[];for(const f of [zip,tgz])hashes.push(createHash('sha256').update(await readFile(f)).digest('hex')+'  '+path.basename(f));await writeFile(path.join(output,'SHA256SUMS.txt'),hashes.join('\n')+'\n');
 console.log(JSON.stringify({zip,tarGz:tgz,files,mode:'static-classroom',onlineGeneration:false,secretScan:'passed'},null,2));

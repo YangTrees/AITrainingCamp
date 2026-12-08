@@ -4,6 +4,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {writeZip} from './zip-writer.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),run=promisify(execFile);
 const stamp=process.argv[2]||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
 if(!/^\d{8}(?:-[a-zA-Z0-9]+)?$/.test(stamp))throw Error('使用 YYYYMMDD 或 YYYYMMDD-版本号 作为包名。');
@@ -35,8 +36,9 @@ let files=0;
 async function inspect(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isSymbolicLink())throw Error('部署包不得包含符号链接');if(['.git','.env','.env.local','.bailian-runtime','ai.sqlite'].includes(entry.name))throw Error('部署包出现私有文件');if(entry.isDirectory())await inspect(file);else{files++;const content=await readFile(file);if(secrets.some(secret=>content.includes(secret)))throw Error('部署包发现本地密钥，已停止打包');}}}
 await inspect(stage);
 const tar=process.platform==='win32'?'tar.exe':'tar',zip=path.join(output,'tuantuan-aigc-baota-'+stamp+'.zip'),tgz=path.join(output,'tuantuan-aigc-baota-'+stamp+'.tar.gz');
-// Windows bsdtar treats "D:\..." as a remote host; keep archive paths relative to cwd.
-await run(tar,['-a','-cf',path.basename(zip),folder],{cwd:output,maxBuffer:2*1024*1024});
+// Real PKZIP: Windows bsdtar's -a writes a TAR despite the .zip extension.
+await writeZip(zip,folder,output);
+// Windows bsdtar treats "D:\..." as a remote host; keep tar paths relative to cwd.
 await run(tar,['-czf',path.basename(tgz),folder],{cwd:output,maxBuffer:2*1024*1024});
 const checksums=[];for(const file of [zip,tgz])checksums.push(createHash('sha256').update(await readFile(file)).digest('hex')+'  '+path.basename(file));
 await writeFile(path.join(output,'SHA256SUMS.txt'),checksums.join('\n')+'\n');
