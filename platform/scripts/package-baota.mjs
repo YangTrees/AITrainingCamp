@@ -35,8 +35,9 @@ let files=0;
 async function inspect(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isSymbolicLink())throw Error('部署包不得包含符号链接');if(['.git','.env','.env.local','.bailian-runtime','ai.sqlite'].includes(entry.name))throw Error('部署包出现私有文件');if(entry.isDirectory())await inspect(file);else{files++;const content=await readFile(file);if(secrets.some(secret=>content.includes(secret)))throw Error('部署包发现本地密钥，已停止打包');}}}
 await inspect(stage);
 const tar=process.platform==='win32'?'tar.exe':'tar',zip=path.join(output,'tuantuan-aigc-baota-'+stamp+'.zip'),tgz=path.join(output,'tuantuan-aigc-baota-'+stamp+'.tar.gz');
-await run(tar,['-a','-cf',zip,'-C',output,folder],{maxBuffer:2*1024*1024});
-await run(tar,['-czf',tgz,'-C',output,folder],{maxBuffer:2*1024*1024});
+// Windows bsdtar treats "D:\..." as a remote host; keep archive paths relative to cwd.
+await run(tar,['-a','-cf',path.basename(zip),folder],{cwd:output,maxBuffer:2*1024*1024});
+await run(tar,['-czf',path.basename(tgz),folder],{cwd:output,maxBuffer:2*1024*1024});
 const checksums=[];for(const file of [zip,tgz])checksums.push(createHash('sha256').update(await readFile(file)).digest('hex')+'  '+path.basename(file));
 await writeFile(path.join(output,'SHA256SUMS.txt'),checksums.join('\n')+'\n');
 await cp(path.join(root,'deploy/宝塔部署说明.md'),path.join(output,'宝塔部署说明.md'));

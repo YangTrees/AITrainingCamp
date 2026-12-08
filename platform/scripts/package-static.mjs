@@ -38,6 +38,8 @@ await inspect(stage);
 await cp(path.join(root,'deploy/静态部署说明.md'),path.join(stage,'静态部署说明.md'));
 await cp(path.join(root,'deploy/静态部署说明.md'),path.join(output,'静态部署说明.md'));
 const tar=process.platform==='win32'?'tar.exe':'tar',zip=path.join(output,'AITrainingCamp-static-'+stamp+'.zip'),tgz=path.join(output,'AITrainingCamp-static-'+stamp+'.tar.gz');
-await run(tar,['-a','-cf',zip,'-C',output,'AITrainingCamp']);await run(tar,['-czf',tgz,'-C',output,'AITrainingCamp']);
+// Windows bsdtar treats "D:\..." as a remote host; keep archive paths relative to cwd.
+await run(tar,['-a','-cf',path.basename(zip),'AITrainingCamp'],{cwd:output,maxBuffer:2*1024*1024});
+await run(tar,['-czf',path.basename(tgz),'AITrainingCamp'],{cwd:output,maxBuffer:2*1024*1024});
 const hashes=[];for(const f of [zip,tgz])hashes.push(createHash('sha256').update(await readFile(f)).digest('hex')+'  '+path.basename(f));await writeFile(path.join(output,'SHA256SUMS.txt'),hashes.join('\n')+'\n');
 console.log(JSON.stringify({zip,tarGz:tgz,files,mode:'static-classroom',onlineGeneration:false,secretScan:'passed'},null,2));
