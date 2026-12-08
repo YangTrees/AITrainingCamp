@@ -11,6 +11,7 @@ import {annualProgramSource} from './annual-programs.js';
 const blobDataURL=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(Error('角色图读取失败，请重新放入。'));r.readAsDataURL(blob);});
 import {wheelDocument} from './classroom-wheel.js';
 import {mountAnnualProgram,readDemoRequest} from './annual-program-lab.js';
+import {mountForestLab} from './forest-labs.js';
 import {notebookProgram} from './next-programs.js';
 import {initialImage,imageSpecs,imageSlotPrompt} from './project-studio-model.js';
 import {imageChoiceIssues} from './earth-classroom-model.js';
@@ -180,6 +181,7 @@ export function mountNextLesson(root,l,phase,{go,toast}){
    container.querySelector('[data-next-notebook-apply]')?.addEventListener('click',()=>{const text=container.querySelector('[data-next-notebook-request]').value,reply=container.querySelector('[data-next-notebook-status]');if(!/^标题(?:改为|改成|换成)[“"][^”"]{1,40}[”"][。\s]*$/.test(text.trim())){reply.textContent='这项要求已保留，当前本地练习只支持改标题，自由修改请用上方的AI创作区。';return;}const r=readDemoRequest(text,settings,l.programMode);if(r.error){reply.textContent=r.error;return;}settings=r.settings;m.localProgram=structuredClone(settings);m.programProof=null;m.checks=[];persist();draw();reply.textContent='标题已实际修改，请操作这一版后再保存。';});
    container.querySelector('[data-next-program-full]').onclick=()=>{const el=container.querySelector('.nc-notebook-shell'),open=!el.classList.contains('nc-notebook-full');el.classList.toggle('nc-notebook-full',open);container.querySelector('[data-next-program-full]').textContent=open?'回到课堂':'放大试玩';};
   }
+  if(!reference){const labDraft=draftFor(l.id).forestLab||{};disposers.push(mountForestLab(root,l,labDraft,value=>{patchDraft(l.id,{forestLab:value});}));}
  }
 
  if(l.practiceType==='image'&&phase===3){

@@ -194,3 +194,34 @@
 .nc-route.is-compact .nc-route-sample{display:none}
 @media(max-width:900px){.nc-route{grid-template-columns:220px minmax(0,1fr)}.nc-route-sample{grid-column:1/-1}}
 @media(max-width:720px){.nc-route{grid-template-columns:1fr}.nc-route-map{max-width:320px}}
+
+/* 森林项目 · 每课自己的设计工具 */
+.fl-lab{margin:18px 0 4px;padding:18px 20px;border:1px solid #cfd8bd;border-radius:18px;background:#fbfaf0}
+.fl-lab h3{margin:0 0 6px;font-size:19px;color:#2f4f3a}
+.fl-note{margin:0 0 14px;font-size:14px;line-height:1.7;color:#5b6b56}
+.fl-rules{display:grid;gap:10px}
+.fl-rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding:10px 12px;border:1px solid #e0dcbe;border-radius:12px;background:#fff}
+.fl-rule label{display:grid;gap:4px;font-size:13px;color:#5d6a52}
+.fl-rule input[type=text],.fl-rule input:not([type]){padding:7px 9px;border:1px solid #d6d3b6;border-radius:8px;font:inherit;color:#33422f}
+.fl-seen{display:flex!important;align-items:center;gap:6px;font-size:13px!important;color:#4c663d!important}
+.fl-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.fl-result{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.7;color:#4a5a44;background:#f1f3e5;min-height:1px}
+.fl-result[data-ok=yes]{background:#e8f4e4;color:#315f34}
+.fl-result[data-ok=no]{background:#fbf0e0;color:#8a5320}
+.fl-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fl-tool[aria-pressed=true]{background:#4a8c71;color:#fff;border-color:#4a8c71}
+.fl-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;max-width:520px;padding:8px;border-radius:12px;background:#eef1df;border:1px solid #d9dcbd}
+.fl-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #dfe2c6;border-radius:6px;background:#fffdf3;font:600 13px/1 inherit;color:#43583f;cursor:pointer}
+.fl-cell[data-kind=stone]{background:#8f8b76;border-color:#767161;color:#fff}
+.fl-cell[data-kind=star]{background:#fff2c4;border-color:#e3c46b;color:#9a7413}
+.fl-cell[data-kind=gate]{background:#dbeadf;border-color:#7ba98a;color:#2c6845}
+.fl-cell[data-kind=start]{background:#f7d9c9;border-color:#dc9f83;color:#8a4a2c}
+.fl-legend{margin:8px 0 0;font-size:13px;color:#63705b}
+.fl-test{display:grid;gap:10px}
+.fl-field{display:grid;gap:4px;font-size:13px;color:#5d6a52}
+.fl-field textarea{padding:8px 10px;border:1px solid #d6d3b6;border-radius:8px;font:inherit;color:#33422f}
+.fl-report{margin:10px 0 0;padding:12px;border-radius:10px;background:#fff9e9;border:1px dashed #d6c79c;font:14px/1.8 inherit;white-space:pre-wrap;color:#3f4f3a;min-height:1px}
+.fl-recheck{margin:12px 0 0;padding:10px 12px;border:1px solid #dfe2c6;border-radius:10px;background:#fff}
+.fl-recheck legend{font-size:13px;color:#5d6a52;padding:0 4px}
+.fl-check{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;color:#46543f}
+@media(max-width:720px){.fl-grid{max-width:100%}.fl-rule{grid-template-columns:1fr}}
