@@ -23,7 +23,7 @@ import {fileReferences,remapFiles,validateBackup} from './next-backup.js';
 import {mountPoemLesson,poemHTML} from './poem-studio.js';
 import {initialPoem,selectedPoem,sourceLabel,addPoemVersion,validatePoem} from './poem-studio-model.js';
 import {currentVersion} from './classroom-model.js';
-if(typeof window!=='undefined')addEventListener('message',event=>{if(event.data?.type!=='cr-height')return;const frame=[...document.querySelectorAll('.cr-stage iframe')].find(item=>item.contentWindow===event.source);if(!frame)return;const height=Math.round(Number(event.data.height));if(height>200)frame.style.height=Math.min(height+2,5200)+'px';});
+if(typeof window!=='undefined')addEventListener('message',event=>{if(event.data?.type!=='cr-height')return;const frame=[...document.querySelectorAll('.cr-stage iframe')].find(item=>item.contentWindow===event.source);if(!frame)return;const height=Math.round(Number(event.data.height));if(!(height>200))return;const current=Math.round(parseFloat(frame.style.height||'0'))||0;if(Math.abs(height+2-current)<10)return;frame.style.height=Math.min(height+2,5200)+'px';});
 import {currentText} from './text-studio-model.js';
 import {mountBailian,aiProgramSignature,selectedAINote,creationDetails} from './bailian-client.js';
 
