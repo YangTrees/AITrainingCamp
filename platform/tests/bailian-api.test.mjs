@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {createAIHandler} from '../server/bailian-api.mjs';
 import {databaseStore,schemaSQL} from '../server/bailian-storage.mjs';
-import {validateInput,capabilitiesFor,parseTextResult} from '../server/bailian-policy.mjs';
+import {validateInput,capabilitiesFor,parseTextResult,programProblems} from '../server/bailian-policy.mjs';
 import {mediaURL,generate} from '../server/bailian-provider.mjs';
 import {nextLessons} from '../dist/next-course-data.js';
 import {aiCapabilities,buildAIContext,buildMediaContext,aiProgramSignature,resultSlot,bailianMarkup,aiRequestTemplate,creationDetails} from '../dist/bailian-client.js';
@@ -48,6 +48,17 @@ test('暂停密钥后仍能取回自己的已生成文件，新请求和未完�
 test('模型异常JSON被明确拒绝，缺失异步任务号保留为不确定，不重发付费请求',async()=>{
  for(const value of ['null','[]','"不是作品对象"'])assert.throws(()=>parseTextResult({choices:[{message:{content:value}}]},validateInput(payload())),err=>err.code==='INVALID_RESULT');
  let calls=0;const f=fixture(async()=>{calls++;return Response.json({output:{}});}),body=payload({lessonId:'earth-v2-09',capability:'image'}),job=await(await f.handle(request(body))).json();assert.equal(job.state,'uncertain');assert.equal(job.error.code,'NO_TASK_ID');await f.handle(request(body));assert.equal(calls,1);
+});
+
+test('程序结构不成立时带着问题重修一次，修不好就报错而不是交出点了没反应的坏程序',async()=>{
+ const l=nextLessons.find(x=>x.globalNumber===15),input=validateInput(payload({lessonId:l.id,capability:'code',prompt:'做一个班级任务小管家'}));
+ const broken='<html><body><input id="t"><button id="b">添加</button><ul id="list"></ul><script>document.getElementById("b").addEventListener("click",function(){confirm("真的加吗")});</script></body></html>';
+ const fixed='<html><body><input id="t"><button id="b">添加</button><ul id="tasks"></ul><div id="left"></div><script>const tasks=[];const list=document.getElementById("tasks");document.getElementById("b").addEventListener("click",()=>{const v=document.getElementById("t").value;if(!v)return;tasks.push(v);list.innerHTML=tasks.map(t=>"<li>"+t+"</li>").join("");document.getElementById("left").textContent="还剩"+tasks.length+"项";});</script></body></html>';
+ assert.ok(programProblems(broken,l).some(x=>/弹窗/.test(x)));assert.ok(programProblems('<html><body><button>添加</button></body></html>',l).length>0);assert.deepEqual(programProblems(fixed,l),[]);
+ const seen=[];const out=await generate(input,{DASHSCOPE_API_KEY:key},async(url,init)=>{const body=JSON.parse(init.body);seen.push(body.messages);return Response.json({choices:[{finish_reason:'stop',message:{content:seen.length===1?broken:fixed}}],usage:{completion_tokens:30}});});
+ assert.equal(seen.length,2);assert.equal(seen[1].length,4);assert.match(seen[1][3].content,/弹窗/);assert.deepEqual(programProblems(out.result.html,l),[]);
+ let calls=0;await assert.rejects(()=>generate(input,{DASHSCOPE_API_KEY:key},async()=>{calls++;return Response.json({choices:[{finish_reason:'stop',message:{content:broken}}]});}),err=>err.code==='PROGRAM_NOT_RUNNABLE');
+ assert.equal(calls,2);
 });
 
 test('大程序不会静默截断；纯静态模式不渲染不可用的在线创作入口',()=>{

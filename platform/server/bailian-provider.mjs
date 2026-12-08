@@ -1,15 +1,25 @@
-import {AIError,providerOrigin,publicConfig,systemPrompt,parseTextResult} from './bailian-policy.mjs';
+import {AIError,providerOrigin,publicConfig,systemPrompt,parseTextResult,programProblems} from './bailian-policy.mjs';
 export const mediaURL=value=>{let u;try{u=new URL(value);}catch{throw new AIError(502,'INVALID_MEDIA','生成文件的地址无效。');}if(!['https:','http:'].includes(u.protocol)||u.username||u.password||!/(^|\.)aliyuncs\.com$/.test(u.hostname))throw new AIError(502,'INVALID_MEDIA','生成文件的地址不在百炼结果域名内。');u.protocol='https:';return u.href;};
 const textFreeClause={image:'画面里不要出现任何文字、汉字、字母、数字、标题、标签、字幕、水印或签名；需要文字的区域留出空白，由学生自己排版。',video:'画面里不要出现字幕、文字、台标或水印。'};
 const alreadyTextFree=prompt=>/不写|写字|不要[^。；]{0,12}(文字|字幕)|不出现[^。；]{0,12}(文字|字幕)|无文字/.test(prompt);
 const guardText=(prompt,kind)=>alreadyTextFree(prompt)?prompt:prompt+'\n'+textFreeClause[kind];
 async function call(path,env,body,fetcher,asyncTask=false){const res=await fetcher(providerOrigin(env)+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+env.DASHSCOPE_API_KEY,...(body?{'Content-Type':'application/json'}:{}),...(asyncTask?{'X-DashScope-Async':'enable'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(150000)});let data;try{data=await res.json();}catch{throw new AIError(502,'PROVIDER_RESPONSE','百炼暂时没有返回可读取的结果。');}if(!res.ok||data.code){const code=String(data.code||res.status);const message=/InvalidApiKey|401|Unauthorized/i.test(code)?'百炼密钥无效或地域不匹配，请检查配置。':/403|AccessDenied|Model.AccessDenied|ModelNotFound|InvalidModel/i.test(code)?'当前百炼账号尚不能调用这个模型，请检查模型权限或模型名称。':/429|Throttl|RateLimit/i.test(code)?'百炼当前较忙或额度受限，稍后再试。':/Arrearage|InsufficientBalance|QuotaExhausted/i.test(code)?'百炼余额或模型额度不足，请检查控制台。':/DataInspection|Sensitive|ContentFilter/i.test(code)?'这次内容没有通过服务商检查，请调整要求。':'百炼未完成这次生成，原作品已保留。';throw new AIError(res.status===429?429:502,'BAILIAN_'+code.replace(/[^\w.-]/g,'').slice(0,60),message);}return data;}
+async function repairProgram(input,env,fetcher,model,messages,html,problems){
+ const feedback='程序放到展示框里试运行时发现这些问题：'+problems.join('；')+'。请保留孩子的主题和想要的功能，把这些地方修好：按钮点下去要真的生效，添加要把内容加进清单，删除前在页面里给确认和取消，不要用 alert/confirm/prompt，不要引用外部资源。只返回修正后的完整HTML，不要解释。';
+ const data=await call('/compatible-mode/v1/chat/completions',env,{model,messages:[...messages,{role:'assistant',content:html},{role:'user',content:feedback}],stream:false,max_tokens:14000,enable_thinking:false},fetcher);
+ const fixed=parseTextResult(data,input);
+ if(programProblems(fixed.html,input.lesson).length)throw new AIError(502,'PROGRAM_NOT_RUNNABLE','这一版程序的关键操作还是没接上（'+programProblems(fixed.html,input.lesson)[0]+'）。原来的版本已保留，可以把要求写得更具体一点再生成一次。');
+ return data;
+}
 export async function generate(input,env,fetcher=fetch){const model=publicConfig(env).models[input.capability];const cap=input.capability;let data;
  if(['text','vision','code','asr'].includes(cap)){let messages;
   if(cap==='asr')messages=[{role:'user',content:[{type:'input_audio',input_audio:{data:input.audio}}]}];
   else{const text=input.prompt+(input.context?'\n\n<参考材料与已有作品>\n'+input.context+'\n</参考材料与已有作品>':'');const content=cap==='vision'?[{type:'text',text},...input.images.map(url=>({type:'image_url',image_url:{url}}))]:text;messages=[{role:'system',content:systemPrompt(input)},{role:'user',content}];}
   const body={model,messages,stream:false,...(cap==='asr'?{asr_options:{language:'zh'}}:{max_tokens:cap==='code'?14000:cap==='vision'?3000:4000,...(cap==='text'||cap==='code'?{enable_thinking:false}:{}),...(cap==='text'?{response_format:{type:'json_object'}}:{})})};
-  data=await call('/compatible-mode/v1/chat/completions',env,body,fetcher);return {model,result:parseTextResult(data,input),usage:data.usage||{},providerRequestId:data.id||data.request_id};
+  data=await call('/compatible-mode/v1/chat/completions',env,body,fetcher);
+  let result=parseTextResult(data,input);
+  if(cap==='code'){const problems=programProblems(result.html,input.lesson);if(problems.length)data=await repairProgram(input,env,fetcher,model,messages,result.html,problems),result=parseTextResult(data,input);}
+  return {model,result,usage:data.usage||{},providerRequestId:data.id||data.request_id};
  }
  if(cap==='image'){data=await call('/api/v1/services/aigc/image-generation/generation',env,{model,input:{messages:[{role:'user',content:[...input.images.map(image=>({image})),{text:guardText(input.prompt,'image')+(input.context?'\n参考设定：'+input.context.slice(0,3500):'')}]}]},parameters:{size:'1024*1024',n:1,prompt_extend:false}},fetcher,true);}
  else if(cap==='video'){data=await call('/api/v1/services/aigc/video-generation/video-synthesis',env,{model,input:{prompt:guardText(input.prompt,'video')+(input.context?'\n本镜头与共同设定：'+input.context.slice(0,5000):''),...(input.images.length?{media:input.images.map(url=>({type:'reference_image',url}))}:{})},parameters:{resolution:'720P',ratio:'16:9',duration:5,audio:false,prompt_extend:false}},fetcher,true);}
