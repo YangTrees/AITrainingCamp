@@ -45,7 +45,7 @@ export async function mountCourseResult(root,l,d={}){
   if(id==='__draft__'||!id){await showDraft(n);return;}
   const ref=files.find(f=>f.id===id);if(!ref){await showDraft(n);return;}
   try{const stored=await readFile(ref.id);if(!alive(n))return;if(!stored?.blob)throw Error('当前设备找不到这份文件，请回制作页重新放入。');const blob=stored.blob,type=mediaType(ref),url=makeURL(blob);let view;
-   if(type==='text/html'){const html=await blob.text();if(!alive(n))return;view=document.createElement('iframe');view.title=ref.name||'我的完整作品';view.sandbox='allow-scripts';view.srcdoc=safeResultDocument(html);}
+   if(type==='text/html'){const html=await blob.text();if(!alive(n))return;view=document.createElement('iframe');view.title=ref.name||'我的完整作品';view.sandbox='allow-scripts allow-forms';view.srcdoc=safeResultDocument(html);}
    else if(type.startsWith('video/')||type.startsWith('audio/')){view=document.createElement(type.startsWith('audio/')?'audio':'video');view.controls=true;view.playsInline=true;view.preload='metadata';view.src=url;view.setAttribute('aria-label',ref.name||'我的视频');}
    else if(type.startsWith('image/')){view=document.createElement('img');view.alt=ref.name||'我的图片';view.src=url;view.tabIndex=0;view.setAttribute('role','button');view.title='点击放大';view.style.cursor='zoom-in';view.onclick=()=>{zoomOpener=view;zoom.querySelector('img').src=url;zoom.showModal();};view.onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();view.click();}};}
    else if(type==='text/plain'||type==='application/json'){const text=await blob.text();if(!alive(n))return;view=document.createElement('pre');view.textContent=text;}

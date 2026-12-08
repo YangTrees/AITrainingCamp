@@ -68,7 +68,7 @@ function practice(l,m){
  const n=l.globalNumber,type=l.practiceType,staticOnly=typeof document!=='undefined'&&document.querySelector('meta[name="camp-deployment"]')?.content==='static';
  let preview;
  if(type==='image')preview=imageExample(l);
- else if(type==='program')preview='<iframe class="pf-example-program" data-practice-example-program sandbox="allow-scripts" title="可实际操作的课堂示例"></iframe>';
+ else if(type==='program')preview='<iframe class="pf-example-program" data-practice-example-program sandbox="allow-scripts allow-forms" title="可实际操作的课堂示例"></iframe>';
  else if(n===26)preview=storyboardExample();
  else if(n===28)preview='<video class="pf-story-video" controls playsinline preload="metadata" poster="./assets/demo-media/river-art-4.jpg" src="./assets/demo-media/river-art-4.webm" aria-label="结尾镜头运镜参考"></video><p>这是成片中的结尾镜头；四段视频在下面的时间线中组合。</p>';
  else if(n>=25&&n!==30)preview=richCourseDemo(l);
