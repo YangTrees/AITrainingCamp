@@ -1,4 +1,5 @@
 import {escapeHtml as e} from './state.js';
+import {lessonScene} from './lesson-scenes.js';
 
 // Opening stories invite the child into the task; concept teaching starts on the next page.
 const rows=[
@@ -38,4 +39,4 @@ const rows=[
 export const lessonIntroductions=Object.fromEntries(rows.map(([title,background,tuantuan,diandian,mission],i)=>[i+1,{title,background,tuantuan,diandian,mission}]));
 export const lessonEntry=l=>`#lesson/${l.id}/intro`;
 export const learningSteps=phases=>[{phase:-1,title:'故事开场'},...phases.map((title,phase)=>({phase,title}))];
-export function introductionMarkup(l){const x=lessonIntroductions[l.globalNumber];if(!x)throw Error('Unknown lesson introduction');return `<section class="ni-opening" aria-label="本课故事开场"><div class="ni-scene"><figure><button type="button" data-project-zoom aria-label="放大本课插画：${e(l.title)}"><img src="${e(l.coverSrc)}" alt="${e(l.title)}课程故事插画"></button><figcaption>团团和点点的新任务</figcaption></figure><div class="ni-story"><h2>${e(x.title)}</h2><p class="ni-background">${e(x.background)}</p><div class="ni-line ni-tu"><img src="./assets/brand/tuantuan.webp" alt="团团"><p><span>团团</span>${e(x.tuantuan)}</p></div><div class="ni-line ni-dian"><img src="./assets/brand/diandian.webp" alt="点点"><p><span>点点</span>${e(x.diandian)}</p></div></div></div><aside class="ni-mission"><span>这节课，一起做</span><p>${e(x.mission)}</p></aside></section>`;}
+export function introductionMarkup(l){const x=lessonIntroductions[l.globalNumber];if(!x)throw Error('Unknown lesson introduction');const scene=lessonScene(l.globalNumber),picture=scene?scene.src:l.coverSrc,caption=scene?'本课情境 · 团团和点点':'团团和点点的新任务';return `<section class="ni-opening" aria-label="本课故事开场"><div class="ni-scene"><figure><button type="button" data-project-zoom aria-label="放大本课插画：${e(l.title)}"><img src="${e(picture)}" alt="${e(scene?scene.alt:l.title+'课程故事插画')}"></button><figcaption>${e(caption)}</figcaption></figure><div class="ni-story"><h2>${e(x.title)}</h2><p class="ni-background">${e(x.background)}</p><div class="ni-line ni-tu"><img src="./assets/brand/tuantuan.webp" alt="团团"><p><span>团团</span>${e(x.tuantuan)}</p></div><div class="ni-line ni-dian"><img src="./assets/brand/diandian.webp" alt="点点"><p><span>点点</span>${e(x.diandian)}</p></div></div></div><aside class="ni-mission"><span>这节课，一起做</span><p>${e(x.mission)}</p></aside></section>`;}

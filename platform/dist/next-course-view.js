@@ -10,6 +10,7 @@ import {initialImage,imageSpecs,imageSpecNumber} from './project-studio-model.js
 import {imagePiece} from './image-studio.js';
 import {templateEditor} from './work-template.js';
 import {richCourseDemo} from './rich-course-demos.js';
+import {sceneCard} from './lesson-scenes.js';
 import {resultPanel} from './course-result.js';
 import {poemWorkbench,poemComparison,onlinePoemWorkspace} from './poem-studio.js';
 import {initialPoem} from './poem-studio-model.js';
@@ -64,16 +65,17 @@ const forestReferenceNotes={
 };
 function forestReferenceNote(n){const item=forestReferenceNotes[n];return item?`<section class="nc-forest-note"><h3>${e(item[0])}</h3><p>${e(item[1])}</p></section>`:'';}
 function reference(l,m){const n=l.globalNumber;
+ const scene=n>=29&&n<=32?sceneCard(n,e):'';
  if(l.practiceType==='poem')return poemComparison();
  if(n===6)return `<div class="nc-two">${campusMap()}${paper(paperExamples[6].title,paperExamples[6].text)}</div>`;
  if(l.practiceType==='program')return forestReferenceNote(n)+programMarkup(l,true);
  if(l.practiceType==='image')return `<div class="nc-reference-image">${imagePiece(sourceLesson(l),imageModel(l,m,true))}</div><p class="nc-source">课堂参考插画，可点击放大；不随自由提示词自动改画。</p>`;
  if(n===4)return `<div class="nc-leaf-reference">${leafLabels.map((name,i)=>`<article><img src="${leafBank.find(x=>x.label===i).src}" alt="${e(name)}"><h3>${e(name)}</h3><p>同类用不同方向的图片，新图留作测试。</p></article>`).join('')}</div>`;
  if(n===21)return retrievalReference();if(n===22)return dataMarkup();if(n===23)return smallBookMarkup();if(n===24)return workflowMarkup();
- if(n>=25&&n!==30)return richCourseDemo({...l,id:l.id,globalNumber:n});
+ if(n>=25&&n!==30)return scene+richCourseDemo({...l,id:l.id,globalNumber:n});
  if(n===7||n===8)return `<div class="nc-audio-reference"><span class="nc-audio-emblem" aria-hidden="true">${n===7?'◉':'♫'}</span><h3>${n===7?'听听校对后的校园广播':'听两段不同感觉的片头'}</h3>${n===7?'<button class="btn" data-next-speak-sample>用本地声音读广播稿</button><p data-next-sample-voice-status role="status"></p>':'<div class="nc-audio-tracks" data-nc-audio-pair>'+[['bright','轻快开场'],['calm','安静收尾']].map(([id,label])=>'<label class="nc-audio-track"><span class="nc-audio-track-name">'+label+'</span><audio controls preload="metadata" data-nc-audio src="./assets/next-audio/'+id+'.wav"></audio><span class="nc-audio-track-note" data-nc-audio-note role="status"></span></label>').join('')+'</div><p class="nc-audio-hint">两段都听完再选：哪一段更像广播的开场，能不能接住后面的主持人口播。</p>'}<p class="nc-source">${n===7?'这里的朗读使用设备本地声音；正式配音可到实践页选择「把录音变成文字／写文字／把稿子读出来」接入百炼，或从其它工具带入音频。':'两段是程序合成的课堂试听，非模型生成；要生成片头音乐，请到实践页选择「创作片头音乐」（需账号开通权限），未开通时用课堂替代路径，并把来源写清楚。'}</p></div>${paper(paperExamples[n].title,paperExamples[n].text)}`;
  const sample=paperExamples[n]||{title:'一次有依据的判断',text:'原通知：10月30日14:00在科学教室开放。\n说法：科技展在操场。\n判断：与资料冲突。\n依据：原文写的是科学教室。'};
- return `${n===2?paper('先读这份原通知',noticeChallengeSource,'课堂模拟资料 · 与探索站同一份'):n===3?`<div class="nc-object-stage">${bottle()}<span>课堂物品示意图</span></div>`:''}${paper(sample.title,sample.text,n===30?'作品说明样式':'课堂示例')}`;
+ return `${scene}${n===2?paper('先读这份原通知',noticeChallengeSource,'课堂模拟资料 · 与探索站同一份'):n===3?`<div class="nc-object-stage">${bottle()}<span>课堂物品示意图</span></div>`:''}${paper(sample.title,sample.text,n===30?'作品说明样式':'课堂示例')}`;
 }
 function concept(l,m){return explorationMarkup(l,m);}
 function promptSlots(t){return e(t).replace(/〔([^〕]+)〕/g,'<mark class="nc-slot">$1</mark>');}
