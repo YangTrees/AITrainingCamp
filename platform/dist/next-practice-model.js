@@ -1,10 +1,28 @@
 export const noticeSource='校园科技展快开幕了！这几天，各班同学正在准备自己的小发明，老师们也在帮忙布置展台。正式开放时间是10月30日14:00，地点在科学教室。参观时，请每位同学带上纸和笔，可以把感兴趣的问题记下来。走廊里贴着往届作品的照片，路过时也可以看看。关于报名和纪念品，这份通知还没有说明，有问题请问老师。';
 export const campusPlaces=[{id:'library',name:'图书馆',condition:'先开放'},{id:'garden',name:'校园花园',condition:'参观中间可以休息'},{id:'science',name:'科学教室',condition:'后开放'}];
+// 第21课：四张课堂资料卡。S4 是「同学凭印象写的、未经老师核对」的补充说明，
+// 与 S1 在无光照能否持续运行上说法相反，用来真实演示「资料冲突」这一情形。
+// 资料是外部给的材料，不是模型记住的知识；换掉资料，助手的结论就要跟着变。
 export const exhibitionSources=[
  {id:'S1',title:'太阳能小车',text:'太阳能小车把光照获得的能量用于驱动车轮。课堂模型需要明亮光照；在没有光照、也没有其他供电的情况下不能持续运行。'},
  {id:'S2',title:'叶片分类器',text:'这个课堂分类器用带标签的叶片插画训练，根据图像特征比较相似性。它不是通用植物鉴定工具，遇到新背景或未见过的形状可能认错。'},
- {id:'S3',title:'森林守护塔',text:'森林守护塔按程序规则自动瞄准与射击。子弹飞行后命中才扣血。这个游戏运行时没有训练塔的学习模型。'}
+ {id:'S3',title:'森林守护塔',text:'森林守护塔按程序规则自动瞄准与射击。子弹飞行后命中才扣血。这个游戏运行时没有训练塔的学习模型。'},
+ {id:'S4',title:'太阳能小车·补充说明（未核对）',text:'这张卡是同学凭印象写的，还没有经老师核对。它说小车装了储电盒，阴天和没有光照时也能一直跑，不需要明亮光照。'}
 ];
+// 三种情形各配一个能干净区分的示例问题：命中单张 / 命中冲突对 / 查不到。
+export const retrievalCases=[
+ {key:'found',label:'① 资料里有原句',question:'叶片分类器是用什么材料训练的',verdict:'查到能支持回答的原句。第 2 步：把原句改写成同学听得懂的话，并写上资料编号。',model:'S2 写的是「用带标签的叶片插画训练，根据图像特征比较相似性」。所以它是按图像特征比较，不是通用植物鉴定工具。—— 依据：S2'},
+ {key:'conflict',label:'② 两处说法不一致',question:'太阳能小车没有光照时能持续运行吗',verdict:'查到两处说法不一致。第 2 步：把两句都列出来，写「需要老师确认」，不要自己挑一个，也不要凭常识判断谁对。',model:'S1 说没有光照且无其他供电时不能持续运行；S4 说装了储电盒、没有光照也能一直跑。两处说法不一致，我先请老师确认哪一份已核对，不自己选一个。—— 依据：S1、S4'},
+ {key:'missing',label:'③ 资料里没提',question:'展览几点闭馆，有纪念品吗',verdict:'现有资料里没有能支持回答的片段。第 2 步：写「资料里没有，请补充资料」，不能凭印象补答案。',model:'这四张资料卡里没有写闭馆时间，也没有写纪念品，需要补充展览安排的资料再回答。我不会猜一个时间。—— 依据：无'}
+];
+export const conflictSourcePairs=[['S1','S4']];
+export function retrievalCase(hits){
+ const ids=(hits||[]).map(s=>s.id);
+ if(!ids.length)return 'missing';
+ if(conflictSourcePairs.some(([a,b])=>ids.includes(a)&&ids.includes(b)))return 'conflict';
+ return 'found';
+}
+export function retrievalCaseByKey(key){return retrievalCases.find(c=>c.key===key)||null;}
 export const bookCatalogue=[
  {id:'B1',title:'科学的故事',author:'法布尔',topic:'自然',level:1,description:'可选蝴蝶、蜘蛛、花与蜂等章节，观察自然现象。',source:'https://www.gutenberg.org/ebooks/56795'},
  {id:'B2',title:'昆虫世界的生活',author:'法布尔',topic:'自然',level:2,description:'比较蝉、螳螂和蟋蟀等昆虫的行为。',source:'https://www.gutenberg.org/ebooks/18350'},

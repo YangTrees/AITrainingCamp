@@ -5,7 +5,7 @@ import {initialNextModel,paper,paperFor,sourceLesson,renderNextWork} from './nex
 import {explorationScene,explorationAnswer} from './next-exploration.js';
 import {mountStorybook,storyNarration} from './next-storybook.js';
 import {nextLessonById} from './next-course-data.js';
-import {paperExamples,parseWaterCSV,waterSummary,sourceSearch,exhibitionSources,recommendBooks,observationFlow} from './next-practice-model.js';
+import {paperExamples,parseWaterCSV,waterSummary,sourceSearch,exhibitionSources,recommendBooks,observationFlow,retrievalCase,retrievalCaseByKey,retrievalCases} from './next-practice-model.js';
 import {mountClassifier,classifierDocument,fillClassifierReview} from './next-classifier.js';
 import {annualProgramSource} from './annual-programs.js';
 const blobDataURL=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(Error('角色图读取失败，请重新放入。'));r.readAsDataURL(blob);});
@@ -56,6 +56,7 @@ export function nextCompletionProblem(l,m,d){
  }
  if(l.practiceType==='data'){try{const rows=parseWaterCSV(m.data?.csv||'');if(!waterSummary(rows).known)return '至少需要一条已记录的数据。';}catch(err){return err.message;}}
  if(l.practiceType==='retrieval'&&!m.retrieval?.searched)return '先提一个问题，实际查找资料。';
+ if(l.practiceType==='retrieval'&&!m.retrieval?.reply?.trim())return '找到资料后，再写一句带资料编号的回答。';
  if(l.practiceType==='recommend'&&!m.recommend?.seen)return '先选择读者条件，查看并核对三本书。';
  if(l.practiceType==='workflow'&&(!m.workflow?.confirmed||!m.workflow?.report))return '先核对观察记录，再整理日报。';
  if(l.practiceType==='template'){
@@ -98,6 +99,7 @@ export async function exportCurrent(l,m,d){
  if(l.practiceType==='classifier'&&!m.classifier?.model)throw Error('先到实践页训练分类器，再用新图片考一考。');
  if(l.practiceType==='data'&&!m.data?.csv)throw Error('先到实践页放入用水记录，再来看看图表。');
  if(l.practiceType==='retrieval'&&!m.retrieval?.searched)throw Error('先到实践页提一个问题，看看资料里能找到什么。');
+ if(l.practiceType==='retrieval'&&!m.retrieval?.reply?.trim())throw Error('先到实践页写一句带资料编号的回答，再来看成品。');
  if(l.practiceType==='recommend'&&!m.recommend?.seen)throw Error('先到实践页选一选阅读条件，看看推荐的书。');
  if(l.practiceType==='workflow'&&!m.workflow?.report)throw Error('先到实践页核对观察记录，再整理日报。');
  if(['notice','observation','hints','plan','detective','credits'].includes(l.practiceType)&&!m.text?.trim())throw Error('先到实践页写好或带入作品，再来看看成品。');
@@ -109,7 +111,11 @@ export async function exportCurrent(l,m,d){
   return imageHTML(sourceLesson(l),{...m.image,title:m.title});
  }
  if(l.practiceType==='data'){const rows=parseWaterCSV(m.data.csv),summary=waterSummary(rows);return htmlDocument(m.title,chartSVG(rows)+`<p>已记录${summary.known}条，缺失${summary.missing}条，已记录总量${summary.total}升。缺失没有补成0。</p><pre>${e(m.data.csv)}</pre><small>数据由学生提供；课堂默认值为模拟记录。</small>${selectedAINote(l,m)}`);}
- if(l.practiceType==='retrieval')return htmlDocument(m.title,`<p>问题：${e(m.retrieval.question)}</p>${sourceSearch(m.retrieval.question,m.retrieval.sources).map(s=>`<h2>${e(s.id+' '+s.title)}</h2><blockquote>${e(s.text)}</blockquote>`).join('')||'<p>现有资料中没有足够匹配的片段，请补充材料。</p>'}<small>以上是从资料卡中查到的原文。</small>${selectedAINote(l,m)}`);
+ if(l.practiceType==='retrieval'){
+  const r=m.retrieval,hits=r.hits||sourceSearch(r.question,r.sources),caseItem=retrievalCaseByKey(r.caseKey||retrievalCase(hits));
+  const list=(r.history||[]).map(h=>`<li>${e(h.question)} → ${e(retrievalCaseByKey(h.caseKey)?.label||h.caseKey)}${h.hitIds?.length?'（'+e(h.hitIds.join('、'))+'）':''}</li>`).join('');
+  return htmlDocument(m.title,`<h2>我问的问题</h2><p>${e(r.question)}</p><h2>情形判断</h2><p>${e(caseItem?.label||'未判断')}。${e(caseItem?.verdict||'')}</p><h2>第 1 步 · 查到的原句</h2>${hits.length?hits.map(s=>`<h3>${e(s.id+' '+s.title)}</h3><blockquote>${e(s.text)}</blockquote>`).join(''):'<p>现有资料中没有能支持回答的片段。</p>'}<h2>第 2 步 · 我组织的回答</h2><p>${e(r.reply)}</p><h2>换资料再查一次</h2>${(r.history||[]).length>1?`<ol>${list}</ol><p>结论跟着资料和问题变，说明助手看的是给定资料，不是记住的答案。</p>`:'<p>只查了一次。改一张资料卡或换一个问题重新查找，才能看出结论会不会跟着资料变。</p>'}<small>原句来自课堂资料卡；S4 未经老师核对，不能单独当依据。</small>${selectedAINote(l,m)}`);
+ }
  if(l.practiceType==='recommend')return htmlDocument(m.title,recommendBooks(m.recommend).map(b=>`<h2>${e(b.title)}</h2><p>${e(b.description)}</p><p>${e(b.reason)}</p>`).join('')+'<small>按已核对的书目筛选；篇幅为课堂安排，不是统一阅读分级。</small>'+selectedAINote(l,m));
  if(l.practiceType==='workflow')return htmlDocument(m.title,`<pre>${e(m.workflow.report)}</pre><small>以上记录经本地规则整理和学生核对。</small>${selectedAINote(l,m)}`);
  if(l.globalNumber===6&&l.practiceType==='plan'){
@@ -207,7 +213,39 @@ export function mountNextLesson(root,l,phase,{go,toast}){
   dataRoot.querySelector('[data-water-chart]').onclick=paint;dataRoot.querySelector('[data-water-example]').onclick=()=>{input.value='日期,用水量（升）\n周一,18\n周二,16\n周三,\n周四,13\n周五,12';paint();};input.oninput=()=>{if(phase===3){m.data={csv:input.value};m.checks=[];persist();dataRoot.querySelector('[data-water-status]').textContent='记录已改动，请重新画图。';dataRoot.querySelector('[data-water-chart-preview]').replaceChildren();dataRoot.querySelector('[data-water-summary]').replaceChildren();}};paint();
  }
  const books=root.querySelector('[data-next-books]');if(books){const paint=()=>{const preferences={topic:books.querySelector('[data-book-topic]').value,level:Number(books.querySelector('[data-book-level]').value),diverse:books.querySelector('[data-book-diverse]').checked,seen:true},list=recommendBooks(preferences);books.querySelector('[data-book-results]').innerHTML=list.map(b=>`<article><div class="nc-book-spine"><span aria-hidden="true">${({自然:'❧',太空:'✦',冒险:'♧',童话:'◈'})[b.topic]}</span><b>${e(b.title)}</b></div><p><strong>${e(b.id)} · ${e(b.topic)}</strong><br>${e(b.reason)}<br>${e(b.description)}<br><a href="${e(b.source)}" target="_blank" rel="noopener">${e(b.author)} · 查来源 ↗</a></p></article>`).join('');if(phase===3){m.recommend=preferences;m.checks=[];persist();}};books.querySelectorAll('select,input').forEach(n=>n.onchange=paint);paint();}
- const retrieval=root.querySelector('[data-next-retrieval]');if(retrieval){const query=retrieval.querySelector('[data-source-question]'),find=()=>{const sources=exhibitionSources.map((s,i)=>({id:s.id,title:retrieval.querySelector(`[data-source-title="${i}"]`).value.trim(),text:retrieval.querySelector(`[data-source-text="${i}"]`).value.trim()})),question=query.value.trim(),found=sourceSearch(question,sources);retrieval.querySelector('[data-source-answer]').innerHTML=found.length?`<strong>查到这些相关资料，请对照问题：</strong>${found.map(s=>`<h4>${e(s.id+' '+s.title)}</h4><blockquote>${e(s.text)}</blockquote>`).join('')}<span>这里展示原文，没有调用模型补写。</span>`:'现有资料里没有足够匹配的片段。请补充资料，不能据此编出答案。';if(phase===3){m.retrieval={sources,question,searched:true};m.checks=[];persist();}};retrieval.querySelector('[data-source-find]').onclick=find;retrieval.querySelectorAll('input,textarea').forEach(n=>n.oninput=()=>{if(phase===3){m.retrieval={...(m.retrieval||{}),searched:false};m.checks=[];persist();retrieval.querySelector('[data-source-answer]').textContent='资料或问题已改变，请重新查找。';}});}
+ const retrieval=root.querySelector('[data-next-retrieval]');
+ if(retrieval){
+  const query=retrieval.querySelector('[data-source-question]'),answer=retrieval.querySelector('[data-source-answer]'),verdict=retrieval.querySelector('[data-source-verdict]'),reply=retrieval.querySelector('[data-source-reply]'),recheck=retrieval.querySelector('[data-source-recheck]');
+  const caseButtons=[...retrieval.querySelectorAll('[data-source-case]')];
+  const readSources=()=>exhibitionSources.map((base,i)=>({id:base.id,title:retrieval.querySelector(`[data-source-title="${i}"]`).value.trim(),text:retrieval.querySelector(`[data-source-text="${i}"]`).value.trim()}));
+  const renderHistory=history=>{
+   const changed=history.some((h,i)=>i&&h.caseKey!==history[i-1].caseKey);
+   recheck.innerHTML=`<b>换资料再查一次</b><p>${history.length>1?`已经查了 ${history.length} 次。${changed?'有几次结论不一样，看看是不是资料或问题真的换了。':'几次结论都一样，检查一下资料有没有真的改。'}`:'改一张资料卡或换一个问题，再点「查找资料原句」，这里会记下每次的结论。'}</p>${history.length?`<ol>${history.map(h=>`<li>${e(h.question)} → ${e(retrievalCaseByKey(h.caseKey)?.label||h.caseKey)}${h.hitIds?.length?'（'+e(h.hitIds.join('、'))+'）':''}</li>`).join('')}</ol>`:''}`;
+  };
+  const find=()=>{
+   const sources=readSources(),question=query.value.trim(),found=sourceSearch(question,sources);
+   const caseKey=retrievalCase(found),item=retrievalCaseByKey(caseKey);
+   answer.innerHTML=found.length?`<strong>第 1 步 · 查到 ${found.length} 处相关原句（这一步不写答案）：</strong>${found.map(s=>`<h4>${e(s.id+' '+s.title)}</h4><blockquote>${e(s.text)}</blockquote>`).join('')}<span>这里只展示资料原文，没有调用模型补写。</span>`:'<strong>第 1 步 · 现有资料里没有能支持回答的片段。</strong><span>不要凭印象补答案。</span>';
+   verdict.hidden=false;verdict.innerHTML=`<strong>${e(item.label)}</strong><p>${e(item.verdict)}</p>`;
+   caseButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sourceCase===caseKey)));
+   if(phase===3){
+    const history=[...(m.retrieval?.history||[]),{question,caseKey,hitIds:found.map(s=>s.id)}].slice(-6);
+    m.retrieval={sources,question,reply:reply.value.trim(),hits:found.map(s=>({id:s.id,title:s.title,text:s.text})),caseKey,history,searched:true};
+    m.checks=[];persist();renderHistory(history);
+   }
+  };
+  retrieval.querySelector('[data-source-find]').onclick=find;
+  caseButtons.forEach(btn=>btn.onclick=()=>{
+   const item=retrievalCases.find(c=>c.key===btn.dataset.sourceCase);if(!item)return;
+   query.value=item.question;reply.value='';answer.textContent='已换好问题，第 2 步的回答也清空了。点「查找资料原句」看第 1 步查到了什么。';verdict.hidden=true;
+   caseButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   if(phase===3){m.retrieval={...(m.retrieval||{}),question:item.question,reply:'',searched:false};m.checks=[];persist();}
+  });
+  const dirty=()=>{if(phase!==3)return;m.retrieval={...(m.retrieval||{}),searched:false};m.checks=[];persist();answer.textContent='资料或问题已改变，请重新查找。';verdict.hidden=true;};
+  retrieval.querySelectorAll('[data-source-question],[data-source-title],[data-source-text]').forEach(n=>n.oninput=dirty);
+  reply.oninput=()=>{if(phase===3){m.retrieval={...(m.retrieval||{}),reply:reply.value.trim()};persist();}};
+  renderHistory(m.retrieval?.history||[]);
+ }
  const workflow=root.querySelector('[data-next-workflow]');if(workflow){let extracted=m.workflow?.extracted||null;const input=workflow.querySelector('[data-flow-input]'),confirm=workflow.querySelector('[data-flow-confirm]'),note=workflow.querySelector('[data-flow-status]');const draw=()=>{if(!extracted)return;workflow.querySelector('[data-flow-results]').innerHTML=`<article><h4>已写明的记录</h4><p>${e(extracted.facts.join('\n')||'暂无')}</p></article><article><h4>还需要确认</h4><p>${e(extracted.pending.join('\n')||'没有含不确定词的记录，仍需回原材料核对。')}</p></article>`;};
   input.oninput=()=>{extracted=null;confirm.checked=false;if(phase===3){m.workflow={inputText:input.value,confirmed:false};m.checks=[];persist();}workflow.querySelector('[data-flow-report-preview]').replaceChildren();workflow.querySelector('[data-flow-results]').replaceChildren();};confirm.onchange=()=>{if(phase===3&&!confirm.checked){m.workflow={...(m.workflow||{}),confirmed:false,report:''};m.checks=[];persist();workflow.querySelector('[data-flow-report-preview]').replaceChildren();}};
   workflow.querySelector('[data-flow-extract]').onclick=()=>{try{extracted=observationFlow(input.value);confirm.checked=false;draw();if(phase===3){m.workflow={inputText:input.value,extracted,confirmed:false};persist();}note.textContent='先核对两栏，再勾选确认。';}catch(err){note.textContent=err.message;}};

@@ -8,7 +8,7 @@ import {uploadImage,imageData} from './project-media.js';
 import {safeResultDocument} from './course-result.js';
 import {initialImage} from './project-studio-model.js';
 import {initialPoem,addPoemVersion,selectedPoem,promptFor,themeFor} from './poem-studio-model.js';
-import {waterCSV,parseWaterCSV,waterSummary,exhibitionSources,bookCatalogue} from './next-practice-model.js';
+import {waterCSV,parseWaterCSV,waterSummary,exhibitionSources,bookCatalogue,retrievalCaseByKey} from './next-practice-model.js';
 export const aiCapabilities=l=>l.globalNumber===4?[]:l.practiceType==='program'||l.globalNumber>=31?['code']:l.practiceType==='image'?['image']:l.globalNumber===3?['vision']:l.globalNumber===7?['asr','text','tts']:l.globalNumber===8?['music']:l.globalNumber===26?['image']:l.globalNumber===27?['video']:l.globalNumber===28?['video','tts']:l.globalNumber===24||l.globalNumber===29?['text','vision']:['text'];
 const names={text:'写文字',vision:'看图说一说',code:'制作或修改程序',image:'画图或改图',asr:'把录音变成文字',tts:'把稿子读出来',music:'创作片头音乐',video:'生成一个视频镜头'};
 export function aiRequestTemplate(l){return l.globalNumber>=31?'请制作一个可以放进学习纪念册的独立互动作品。我的想法是〔玩法或互动规则〕，操作方式是〔点击或方向按钮〕。要能实际使用、有开始和重来按钮。这里只做这一件程序作品，文字、图片和视频会在下方纪念册编辑器组合。':l.prompt;}
@@ -47,7 +47,15 @@ async function imageInput(file){if(file.size>8*1024*1024)throw Error('参考图�
 export function buildAIContext(l,m,d){const n=l.globalNumber;const parts=[];
  if(m.text)parts.push('当前文字作品：\n'+(l.practiceType==='poem'?'标题：'+(m.poem?.title||m.title)+'\n':'')+m.text);
  if([2,5,6,7].includes(n))parts.push('本次练习材料（以这份题目为准）：\n'+practiceSource(l,m));
- if(n===21)parts.push('已提供的资料卡：\n'+JSON.stringify(m.retrieval?.sources||exhibitionSources));
+ if(n===21){
+  const r=m.retrieval||{},hits=r.hits||[];
+  parts.push('本课只用给定资料回答（第21课规则）：\n资料卡（S4 未经老师核对，不能单独当依据）：\n'+JSON.stringify(r.sources||exhibitionSources)
+   +'\n本次问题：'+(r.question||'（学生尚未提问）')
+   +'\n第 1 步查到的原句与编号：'+(hits.length?JSON.stringify(hits):'没有命中任何资料片段')
+   +'\n情形判断：'+((retrievalCaseByKey(r.caseKey)||{}).label||'未判断')
+   +'\n第 2 步学生已写的回答：'+(r.reply||'（还没有写）')
+   +'\n硬约束：只根据上面的资料卡与查到的原句组织回答，不要用常识补充资料里没有的内容；每句回答末尾标「依据：资料编号」；查到两处说法不一致就把两句都列出并写「需要老师确认」，不自己选一个；没有命中就写「资料里没有，请补充资料」；资料或问题改过就按新资料重新查找，不要沿用上一次结论。');
+ }
  if(n===22){const csv=m.data?.csv||waterCSV;parts.push('原数据：\n'+csv+'\n程序计算的统计：'+JSON.stringify(waterSummary(parseWaterCSV(csv))));}
  if(n===23)parts.push('真实书目：'+JSON.stringify(bookCatalogue)+'\n读者条件：'+JSON.stringify(m.recommend||{}));
  if(n===19){const roleDraft=draftFor('mars-v2-18').nextModel?.image;if(roleDraft)parts.push('上一课角色外形说明：'+JSON.stringify({values:roleDraft.values,roles:roleDraft.slots.map(x=>({name:x.label,description:x.caption}))}));}

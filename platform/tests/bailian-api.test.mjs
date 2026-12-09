@@ -116,11 +116,11 @@ test('资料、数字与书目作为上下文传入，缺失值保留，不能�
 
 test('资料、数据、书目与观察课采用的AI整理进入编辑页和导出作品，保留原始材料',async()=>{
  for(const n of [21,22,23,24]){
-  const l=nextLessons.find(x=>x.globalNumber===n),m={schema:1,lessonId:l.id,title:'我的整理',text:'我采用的回答<script>不能执行</script>',source:'阿里百炼 · test-model',ai:{adopted:{capability:n===24?'vision':'text',model:'test-model'}},retrieval:{searched:true,question:'太阳能小车',sources:exhibitionSources},data:{csv:'日期,用水量（升）\n周一,0\n周二,\n周三,12'},recommend:{seen:true,topic:'自然',level:1},workflow:{confirmed:true,report:'原始观察：三盆植物'}};
+  const l=nextLessons.find(x=>x.globalNumber===n),m={schema:1,lessonId:l.id,title:'我的整理',text:'我采用的回答<script>不能执行</script>',source:'阿里百炼 · test-model',ai:{adopted:{capability:n===24?'vision':'text',model:'test-model'}},retrieval:{searched:true,question:'太阳能小车',sources:exhibitionSources,reply:'S1 说没有光照不能持续运行。—— 依据：S1',caseKey:'conflict',history:[]},data:{csv:'日期,用水量（升）\n周一,0\n周二,\n周三,12'},recommend:{seen:true,topic:'自然',level:1},workflow:{confirmed:true,report:'原始观察：三盆植物'}};
   const html=await exportCurrent(l,m,{}),view=renderNextLesson(l,3,{nextModel:m});
   for(const out of [html,view]){assert.match(out,/我采用的回答&lt;script&gt;/);assert.doesNotMatch(out,/<script>不能执行/);}
   assert.match(html,/我选用的整理/);assert.match(view,/data-next-field="text"/);
-  if(n===21)assert.match(html,/太阳能小车把光照/);if(n===22)assert.match(html,/缺失没有补成0/);if(n===23)assert.match(html,/科学的故事/);if(n===24)assert.match(html,/原始观察：三盆植物/);
+  if(n===21){assert.match(html,/太阳能小车把光照/);assert.match(html,/第 2 步 · 我组织的回答/);assert.match(html,/依据：S1/);}if(n===22)assert.match(html,/缺失没有补成0/);if(n===23)assert.match(html,/科学的故事/);if(n===24)assert.match(html,/原始观察：三盆植物/);
   delete m.ai;assert.doesNotMatch(await exportCurrent(l,m,{}),/我选用的整理|我采用的回答/);
  }
 });
