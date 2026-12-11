@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>账号管理 · 团团点点AIGC训练营</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><strong>账号管理</strong><span>团团点点AIGC训练营</span></div>
+  <div class="who"><span id="whoName"></span><button id="logout" class="ghost" hidden>退出</button></div>
+</header>
+
+<main>
+  <section id="loginPanel" class="card login">
+    <h1>管理员登录</h1>
+    <p class="hint">用管理员账号登录后可新建学员账号、设置有效期、停用或重置密码。</p>
+    <form id="loginForm" autocomplete="on">
+      <label>账号<input name="username" autocomplete="username" required></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">登录</button>
+    </form>
+    <p class="status" id="loginStatus" role="status"></p>
+  </section>
+
+  <section id="workspace" hidden>
+    <section class="stats" id="stats" aria-label="账号统计"></section>
+
+    <div class="section-head">
+      <div><h2>学员账号</h2><p class="hint">试用账号只能进入试用课；正式账号在有效期内可进入全部课程。</p></div>
+      <button id="createBtn">新建账号</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>账号</th><th>姓名</th><th>类型</th><th>到期</th><th>状态</th><th>最近登录</th><th>操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="status" id="listStatus" role="status"></p>
+  </section>
+</main>
+
+<dialog id="createDialog">
+  <form id="createForm">
+    <h2>新建账号</h2>
+    <label>账号<input name="username" required pattern="[a-zA-Z0-9_.\-]{3,32}" placeholder="3—32位字母、数字、点、横线" autocomplete="off"></label>
+    <label>姓名（显示用）<input name="displayName" maxlength="40" placeholder="例如：三年级 王小明"></label>
+    <label>初始密码<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+    <label>账号类型
+      <select name="accountType">
+        <option value="trial">试用（只能进试用课）</option>
+        <option value="full">正式（有效期内全开）</option>
+      </select>
+    </label>
+    <label>有效期（天）<input name="activationDays" type="number" min="1" max="3650" value="365"></label>
+    <label>备注<input name="note" maxlength="200" placeholder="班级、用途等"></label>
+    <p class="status" data-status role="status"></p>
+    <div class="actions"><button type="button" class="ghost" data-close>取消</button><button type="submit">创建</button></div>
+  </form>
+</dialog>
+
+<dialog id="renewDialog">
+  <form id="renewForm">
+    <h2 id="renewTitle">转为正式账号</h2>
+    <p class="hint" id="renewHint"></p>
+    <label>有效期（天）<input name="activationDays" type="number" min="1" max="3650" value="365"></label>
+    <label class="check"><input name="extendAccess" type="checkbox"> 在原到期时间上顺延（不勾选则从今天重新计算）</label>
+    <p class="status" data-status role="status"></p>
+    <div class="actions"><button type="button" class="ghost" data-close>取消</button><button type="submit">确定</button></div>
+  </form>
+</dialog>
+
+<dialog id="resetDialog">
+  <form id="resetForm">
+    <h2 id="resetTitle">重置密码</h2>
+    <p class="hint">重置后该账号的旧登录会立即失效。</p>
+    <label>新密码<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+    <p class="status" data-status role="status"></p>
+    <div class="actions"><button type="button" class="ghost" data-close>取消</button><button type="submit">重置</button></div>
+  </form>
+</dialog>
+
+<script type="module" src="./admin.js"></script>
+</body>
+</html>

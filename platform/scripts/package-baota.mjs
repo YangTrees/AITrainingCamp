@@ -17,7 +17,7 @@ const dependency=originalLock.packages['node_modules/undici'];
 if(!dependency||dependency.version!==pkg.dependencies.undici||dependency.dependencies&&Object.keys(dependency.dependencies).length)throw Error('请确认生产依赖的完整性后再打包。');
 await writeFile(path.join(stage,'package.json'),JSON.stringify(pkg,null,2)+'\n');
 await writeFile(path.join(stage,'package-lock.json'),JSON.stringify({name:pkg.name,version:pkg.version,lockfileVersion:3,requires:true,packages:{'':{name:pkg.name,version:pkg.version,dependencies:pkg.dependencies,engines:pkg.engines},'node_modules/undici':dependency}},null,2)+'\n');
-for(const item of ['server','deploy'])await cp(path.join(root,item),path.join(stage,item),{recursive:true});
+for(const item of ['server','deploy','account-admin'])await cp(path.join(root,item),path.join(stage,item),{recursive:true});
 await cp(path.join(root,'deploy/baota.env.example'),path.join(stage,'.env.example'));
 await cp(path.join(root,'deploy/宝塔部署说明.md'),path.join(stage,'宝塔部署说明.md'));
 await cp(path.join(root,'node_modules/undici'),path.join(stage,'node_modules/undici'),{recursive:true});
@@ -33,7 +33,7 @@ for(const file of ['.env','.env.local']){
  try{for(const line of (await readFile(path.join(root,file),'utf8')).split(/\r?\n/)){const m=line.match(/^(DASHSCOPE_API_KEY|APP_ACCESS_PASSWORD|APP_SESSION_SECRET)\s*=\s*['"]?([^'"\s]+)['"]?\s*$/);if(m?.[2]?.length>=16)secrets.push(Buffer.from(m[2]));}}catch(error){if(error.code!=='ENOENT')throw error;}
 }
 let files=0;
-async function inspect(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isSymbolicLink())throw Error('部署包不得包含符号链接');if(['.git','.env','.env.local','.bailian-runtime','ai.sqlite'].includes(entry.name))throw Error('部署包出现私有文件');if(entry.isDirectory())await inspect(file);else{files++;const content=await readFile(file);if(secrets.some(secret=>content.includes(secret)))throw Error('部署包发现本地密钥，已停止打包');}}}
+async function inspect(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isSymbolicLink())throw Error('部署包不得包含符号链接');if(['.git','.env','.env.local','.bailian-runtime','.account-data','ai.sqlite'].includes(entry.name))throw Error('部署包出现私有文件');if(entry.isDirectory())await inspect(file);else{files++;const content=await readFile(file);if(secrets.some(secret=>content.includes(secret)))throw Error('部署包发现本地密钥，已停止打包');}}}
 await inspect(stage);
 const tar=process.platform==='win32'?'tar.exe':'tar',zip=path.join(output,'tuantuan-aigc-baota-'+stamp+'.zip'),tgz=path.join(output,'tuantuan-aigc-baota-'+stamp+'.tar.gz');
 // Real PKZIP: Windows bsdtar's -a writes a TAR despite the .zip extension.

@@ -27,6 +27,7 @@ import {mountLessonImages} from './lesson-image-zoom.js';
 import {mountMagnet} from './magnet-materials.js';
 import {tracks,lessons,lessonById,workspaceNames,assetPaths,legacyRoutes} from './course-data.js';
 import {readState,draftFor,patchDraft,saveWorkspace,saveArtifact,changeState,escapeHtml as e} from './state.js';
+import {initAccount,accountSlot,canAccessLesson,accessHint,loginMarkup,accountMarkup,mountLoginPage,mountAccountPage} from './account-client.js';
 import {renderRoadmap,renderModule,moduleNames} from './lesson-view.js';
 import {storeFile,readFile,displayFiles} from './local-files.js';
 import {renderHome} from './home-view.js';
@@ -37,7 +38,7 @@ const go=path=>{if(location.hash==='#'+path)render();else location.hash=path;};
 function toast(message){const n=document.getElementById('notice');n.textContent=message;n.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('visible'),3500);}
 function shell(content,active='courses',crumb='我的课程',theme=''){
  document.body.classList.toggle('lesson-light',theme==='lesson');
- app.innerHTML=`<div class="shell"><aside class="sidebar"><a class="brand" href="#courses" aria-label="团团点点AIGC训练营 · 首页"><span class="brand-pair" aria-hidden="true"><img src="./assets/brand/tuantuan.webp" alt=""><img src="./assets/brand/diandian.webp" alt=""></span><span class="brand-wordmark"><strong>团团点点</strong><small>AIGC训练营</small></span></a><nav class="nav" aria-label="主要导航">${[['courses','▦','我的课程'],['works','▧','我的作品'],['guide','◇','学习指南']].map(([id,icon,label])=>`<a class="${active===id?'active':''}" ${active===id?'aria-current="page"':''} href="#${id}"><span class="nav-icon">${icon}</span>${label}</a>`).join('')}</nav><div class="sidebar-note"><p style="margin-top:14px"><a href="#teacher" title="给老师备课使用，学生不需要进入">教师用教案 ↗</a></p></div></aside><div class="content"><header class="topbar"><span class="breadcrumb">学习空间 / ${e(crumb)}</span><div class="person"><span class="badge amber">课程体验版</span><span class="avatar"><img src="./assets/brand/diandian.webp" alt="点点"></span><span>小小创作者</span></div></header><main id="main" class="main" tabindex="-1">${content}</main><footer class="camp-footer"><div><strong>团团点点AIGC训练营</strong><span>32节项目课 · 认识原理，动手做作品</span></div><nav aria-label="页脚导航"><a href="./camp-introduction.html" target="_blank" rel="noopener">课程介绍 ↗</a><a href="#guide">学习指南</a><a href="#works">我的作品</a></nav></footer></div></div>`;
+ app.innerHTML=`<div class="shell"><aside class="sidebar"><a class="brand" href="#courses" aria-label="团团点点AIGC训练营 · 首页"><span class="brand-pair" aria-hidden="true"><img src="./assets/brand/tuantuan.webp" alt=""><img src="./assets/brand/diandian.webp" alt=""></span><span class="brand-wordmark"><strong>团团点点</strong><small>AIGC训练营</small></span></a><nav class="nav" aria-label="主要导航">${[['courses','▦','我的课程'],['works','▧','我的作品'],['guide','◇','学习指南']].map(([id,icon,label])=>`<a class="${active===id?'active':''}" ${active===id?'aria-current="page"':''} href="#${id}"><span class="nav-icon">${icon}</span>${label}</a>`).join('')}</nav><div class="sidebar-note"><p style="margin-top:14px"><a href="#teacher" title="给老师备课使用，学生不需要进入">教师用教案 ↗</a></p></div></aside><div class="content"><header class="topbar"><span class="breadcrumb">学习空间 / ${e(crumb)}</span><div class="person" data-account-slot>${accountSlot()}</div></header><main id="main" class="main" tabindex="-1">${content}</main><footer class="camp-footer"><div><strong>团团点点AIGC训练营</strong><span>32节项目课 · 认识原理，动手做作品</span></div><nav aria-label="页脚导航"><a href="./camp-introduction.html" target="_blank" rel="noopener">课程介绍 ↗</a><a href="#guide">学习指南</a><a href="#works">我的作品</a></nav></footer></div></div>`;
  document.title=`${crumb} · 团团点点AIGC训练营`;
 }
 function home(){
@@ -46,8 +47,13 @@ function home(){
  app.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{if(b.dataset.track===s.track)return;changeState(state=>state.track=b.dataset.track);home();});
  app.querySelectorAll('[data-scroll-route]').forEach(link=>link.onclick=event=>{event.preventDefault();app.querySelector('#course-route')?.scrollIntoView({behavior:'smooth'});});
 }
+function loginPage(){shell(loginMarkup(),'','登录');mountLoginPage(app,{go});}
+function accountPage(){shell(accountMarkup(),'','我的账号');mountAccountPage(app,{go});}
+function accessPage(l){
+ shell(`<div class="intro" style="margin-bottom:20px"><div><span class="eyebrow">这一课需要账号</span><h1>${e(l.title)}</h1><p>${e(accessHint(l.globalNumber))}。</p></div></div><section class="card"><div class="row"><a class="btn primary" href="#login">去登录 →</a><a class="btn" href="#courses">回到课程</a></div></section>`,'courses',l.title);
+}
 function lessonPage(id,moduleIndex=0,requestedType,taskIndex=null){
- const current=nextLessonById(id);if(current){const phase=Math.max(-1,Math.min(4,Number.isInteger(moduleIndex)?moduleIndex:-1));shell(renderNextLesson(current,phase,draftFor(id)),'courses',current.title,'lesson');cleanup=mountNextLesson(app,current,phase,{go,toast});return;}
+ const current=nextLessonById(id);if(current){if(!canAccessLesson(current.globalNumber)){accessPage(current);return;}const phase=Math.max(-1,Math.min(4,Number.isInteger(moduleIndex)?moduleIndex:-1));shell(renderNextLesson(current,phase,draftFor(id)),'courses',current.title,'lesson');cleanup=mountNextLesson(app,current,phase,{go,toast});return;}
 
  if(legacyRoutes[id]){go(`lesson/${legacyRoutes[id]}/m/${moduleIndex}`);return;}const l=lessonById(id);if(!l)return notFound();
  if(earthClassroomIds.includes(id)){
@@ -131,16 +137,18 @@ function render(){
   const legacy={0:0,1:3,2:4};
  const index=nextLessonById(id)&&(segment==='intro'||!segment)?-1:segment==='m'?Number(part4):(legacy[Number(segment)]??0);
   lessonPage(id,index,segment==='m'?part5:part4,segment==='task'?Number(part4):null);
- }else if(page==='works')works();
+ } else if(page==='works')works();
  else if(page==='work')workPage(id);
  else if(page==='workshops'){go('courses');return;}
  else if(page==='guide')guide();
  else if(page==='teacher')void teacher(id);
+ else if(page==='login')loginPage();
+ else if(page==='account')accountPage();
  else if(page==='courses'||page==='')home();
  else notFound();
  window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',render);window.addEventListener('camp-state',ev=>{const n=app.querySelector('#save-state');if(n)n.textContent=ev.detail.persisted?'草稿已保存到本设备。':'浏览器无法持久保存；离开页面前请提交并下载记录。';});render();
+window.addEventListener('hashchange',render);window.addEventListener('camp-state',ev=>{const n=app.querySelector('#save-state');if(n)n.textContent=ev.detail.persisted?'草稿已保存到本设备。':'浏览器无法持久保存；离开页面前请提交并下载记录。';});window.addEventListener('camp-account',()=>render());void initAccount();render();
 // These tools share the visible interface's state and actions.
 const context=document.modelContext;
 if(context?.registerTool){const lifecycle=new AbortController();const tools=[{name:'read_course_catalog',description:'读取两套课程及本设备完成状态，不改变数据。',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute(input){if(!input||Object.keys(input).length)throw new Error('Expected empty object');const s=readState();return nextLessons.map(l=>({id:l.id,title:l.title,track:l.track,availability:l.availability,completed:s.progress[l.id]?.status==='completed'&&s.progress[l.id]?.contentVersion===l.contentVersion}));}},{name:'navigate_to_lesson',description:'打开指定课程与学习环节，不提交作品或标记完成。',inputSchema:{type:'object',properties:{lessonId:{type:'string',enum:[...nextLessons,...lessons].map(l=>l.id)},phase:{type:'integer',minimum:0,maximum:2}},required:['lessonId'],additionalProperties:false},annotations:{readOnlyHint:false},async execute(input){if(!input||!(nextLessonById(input.lessonId)||lessonById(input.lessonId))||Object.keys(input).some(k=>!['lessonId','phase'].includes(k))||(input.phase!==undefined&&![0,1,2].includes(input.phase)))throw new Error('Invalid lesson or phase');go(nextLessonById(input.lessonId)&&(input.phase??0)===0?`lesson/${input.lessonId}/intro`:`lesson/${input.lessonId}/m/${[0,3,4][input.phase??0]}`);await new Promise(resolve=>setTimeout(resolve,0));return {lessonId:input.lessonId,phase:input.phase??0,url:location.hash};}},{name:'save_creation_instruction_draft',description:'保存本设备课程创作说明并显示创作页；不会向AI发送，也不会提交作品。',inputSchema:{type:'object',properties:{lessonId:{type:'string',enum:[...nextLessons,...lessons].map(l=>l.id)},text:{type:'string',maxLength:5000}},required:['lessonId','text'],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:true},async execute(input){if(!input||!(nextLessonById(input.lessonId)||lessonById(input.lessonId))||typeof input.text!=='string'||input.text.length>5000||Object.keys(input).some(k=>!['lessonId','text'].includes(k)))throw new Error('Invalid draft');const fresh=nextLessonById(input.lessonId);const existing=draftFor(input.lessonId);const result=patchDraft(input.lessonId,{prompt:input.text,...(fresh?{nextModel:{...(existing.nextModel||{schema:1,lessonId:fresh.id,contentKey:fresh.contentKey,title:fresh.outcome,text:'',source:'自己填写',checks:[],reflection:''}),prompt:input.text}}:{})});go(`lesson/${input.lessonId}/m/3`);await new Promise(resolve=>setTimeout(resolve,0));return {lessonId:input.lessonId,savedLocally:result.persisted,text:draftFor(input.lessonId).prompt};}}];for(const tool of tools)try{Promise.resolve(context.registerTool(tool,{signal:lifecycle.signal})).catch(()=>{});}catch{}window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true});}

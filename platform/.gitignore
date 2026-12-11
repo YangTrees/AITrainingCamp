@@ -8,6 +8,7 @@ test-results/
 .env.*
 !.env.example
 .bailian-runtime/
+.account-data/
 /hosting/node_modules/
 /hosting/dist/
 /dist/server/
